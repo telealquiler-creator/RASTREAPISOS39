@@ -137,6 +137,7 @@ const VIEW_TITLES: Record<AppView, string> = {
   'equipo-valencia': 'Conoce a nuestro equipo en Valencia · Puestos House Finder',
   'clientes-satisfechos': 'Clientes satisfechos · 4,5 estrellas en Google Reseñas',
   'historia-rastreapisos': 'Historia de RastreaPisos · Primer icono y evolución',
+  'alquiler-cerca': '¡Gratuito! Alquiler cerca · Búsqueda solidaria en Google por portal',
   'microsite-panel': 'Panel y plantilla de microsite de agencia',
 };
 
@@ -468,6 +469,14 @@ export function Header({
       icon: 'landmark',
       iconClass: 'text-[#059669]',
       badgeBg: 'bg-[#ecfdf5]',
+    },
+    {
+      label: '¡Gratuito! Alquiler cerca',
+      description: 'Solidario · Búsqueda en Google en 8 portales',
+      view: 'alquiler-cerca',
+      icon: 'search',
+      iconClass: 'text-[#0b7a4b]',
+      badgeBg: 'bg-[#dcfce7]',
     },
   ];
 
@@ -835,7 +844,8 @@ export function Header({
                       currentView === 'equipo' ||
                       currentView === 'equipo-valencia' ||
                       currentView === 'clientes-satisfechos' ||
-                      currentView === 'historia-rastreapisos'
+                      currentView === 'historia-rastreapisos' ||
+                      currentView === 'alquiler-cerca'
                         ? 'bg-[#fff1ee] text-[#ff4d36] hover:bg-[#ff4d36] hover:text-white'
                         : 'text-[#4f6278] hover:bg-[#ff4d36] hover:text-white'
                     }`}

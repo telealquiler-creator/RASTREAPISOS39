@@ -915,6 +915,11 @@ export function HomeLandingView({
                       Historia de RastreaPisos
                     </button>
                   </li>
+                  <li>
+                    <button type="button" onClick={() => onNavigate('alquiler-cerca')} className="font-semibold text-[#0b7a4b] hover:text-[#ff4d36]">
+                      ¡Gratuito! Alquiler cerca
+                    </button>
+                  </li>
                 </>
               )}
               <li>

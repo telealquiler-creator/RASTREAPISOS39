@@ -63,6 +63,7 @@ export type AppView =
   | 'equipo-valencia'
   | 'clientes-satisfechos'
   | 'historia-rastreapisos'
+  | 'alquiler-cerca'
   | 'microsite-panel';
 
 export interface PropertyListing {

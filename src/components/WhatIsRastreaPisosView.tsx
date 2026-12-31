@@ -35,7 +35,7 @@ const PROCESS_STEPS = [
     number: '02',
     title: 'Avisamos a todo el equipo',
     description:
-      'Activamos a nuestros House Finders y al radar automático sobre particulares y agencias verificadas.',
+      'Activamos a nuestros House Hunters (cazadores de casas), que buscan manualmente en los portales sin IA ni rastreadores automáticos que infrinjan sus normas.',
     icon: BellRing,
     accent: 'text-[#ff4d36] bg-[#fff1ee]',
   },

@@ -218,6 +218,7 @@ import { TeamView } from './components/TeamView';
 import { ValenciaTeamView } from './components/ValenciaTeamView';
 import { SatisfiedClientsView } from './components/SatisfiedClientsView';
 import { RastreaPisosHistoryView } from './components/RastreaPisosHistoryView';
+import { AlquilerCercaView } from './components/AlquilerCercaView';
 import { SocialLinksRow } from './components/SocialLinksRow';
 import {
   RoutePlannerModal,
@@ -583,6 +584,7 @@ export default function App() {
       rawView === 'equipo-valencia' ||
       rawView === 'clientes-satisfechos' ||
       rawView === 'historia-rastreapisos' ||
+      rawView === 'alquiler-cerca' ||
       rawView === 'hipoteca' ||
       rawView === 'prueba-gratis' ||
       rawView === 'mis-propiedades' ||
@@ -7386,7 +7388,8 @@ export default function App() {
           currentView === 'equipo' ||
           currentView === 'equipo-valencia' ||
           currentView === 'clientes-satisfechos' ||
-          currentView === 'historia-rastreapisos' ? (
+          currentView === 'historia-rastreapisos' ||
+          currentView === 'alquiler-cerca' ? (
           Boolean(user) &&
           (effectiveIsAdmin ||
             accountData?.profile.role === 'central' ||
@@ -7447,8 +7450,15 @@ export default function App() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               />
-            ) : (
+            ) : currentView === 'historia-rastreapisos' ? (
               <RastreaPisosHistoryView
+                onNavigate={(view) => {
+                  setCurrentView(view);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            ) : (
+              <AlquilerCercaView
                 onNavigate={(view) => {
                   setCurrentView(view);
                   window.scrollTo({ top: 0, behavior: 'smooth' });

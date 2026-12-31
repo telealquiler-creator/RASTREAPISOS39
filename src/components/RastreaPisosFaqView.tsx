@@ -36,7 +36,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'servicio',
     question: '¿A quién va dirigido?',
     answer:
-      'A particulares que buscan piso, habitación, estudio, ático o vivienda de alquiler o compra, a parejas, familias y estudiantes, y también a empresas y profesionales del sector (inmobiliarias, reformas, mudanzas o cerrajería) que necesitan detectar oportunidades antes que el resto.',
+      'A cualquier persona que busque vivienda de alquiler o compra (pisos, estudios, áticos, chalets, dúplex o habitaciones), parejas, familias, estudiantes y personas desplazadas o recién llegadas a España que quieran contactar directamente con propietarios particulares. También es útil para profesionales y empresas del sector que desean detectar oportunidades verificadas sin perder horas.',
   },
   {
     number: '02',
@@ -44,7 +44,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'servicio',
     question: '¿Solo encontráis pisos particulares?',
     answer:
-      'Priorizamos los anuncios de particulares verificados porque son los más demandados, pero también puedes activar agencias verificadas en el catálogo y en el mapa para comparar todas las opciones reales disponibles en tu zona.',
+      'Nuestra prioridad son los anuncios de particulares reales porque permiten trato directo y ahorrar comisiones innecesarias. Aun así, desde los filtros del buscador puedes activar también agencias verificadas para comparar el mercado completo de tu zona y decidir con total transparencia.',
   },
   {
     number: '03',
@@ -52,7 +52,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'pagos',
     question: '¿Cuánto cuesta el servicio?',
     answer:
-      `Explorar el buscador es gratis (cuenta Freemium). Cuando quieras contactar con propietarios particulares anunciados en múltiples portales, las tarifas reales de la Tienda (IVA incl., pago único y sin renovaciones) son: anuncio individual por ${formatEur(STORE_PRODUCTS.single_listing.price)}; pases de acceso total a todos los contactos de 1 día (${formatEur(STORE_PRODUCTS.access_1d.price)}), 7 días (${formatEur(STORE_PRODUCTS.access_7d.price)}), 15 días (${formatEur(STORE_PRODUCTS.access_15d.price)}), 30 días (${formatEur(STORE_PRODUCTS.access_30d.price)}) o 60 días (${formatEur(STORE_PRODUCTS.access_60d.price)}); bonos de 5 contactos (${formatEur(STORE_PRODUCTS.pack_5.price)}) y 15 contactos (${formatEur(STORE_PRODUCTS.pack_15.price)}); gestión de visitas (${formatEur(STORE_PRODUCTS.visit_per_appointment.price)} por cita concertada o servicio VIP de ${formatEur(STORE_PRODUCTS.visit_concierge.price)}); Certificado de Inquilino Solvente (${formatEur(STORE_PRODUCTS.certificado_solvente.price)}) o pack con 10 habitaciones verificadas (${formatEur(STORE_PRODUCTS.pack_certificado_10_habs.price)}); pre-estudio con aseguradora (${formatEur(STORE_PRODUCTS.preestudio_aseguradora.price)}); y plantilla WhatsApp Pro (${formatEur(STORE_PRODUCTS.whatsapp_priority.price)}).`,
+      `Explorar el buscador es gratis (cuenta Freemium) y además regalamos el servicio solidario «¡Gratuito! Alquiler cerca» en el menú Inicio para quienes no pueden permitirse un abono. Cuando quieras contactar directamente con propietarios particulares verificados, las tarifas reales de la Tienda (IVA incl., pago único y sin renovaciones) son: anuncio individual por ${formatEur(STORE_PRODUCTS.single_listing.price)}; pases de acceso total a todos los contactos de 1 día (${formatEur(STORE_PRODUCTS.access_1d.price)}), 7 días (${formatEur(STORE_PRODUCTS.access_7d.price)}), 15 días (${formatEur(STORE_PRODUCTS.access_15d.price)}), 30 días (${formatEur(STORE_PRODUCTS.access_30d.price)}) o 60 días (${formatEur(STORE_PRODUCTS.access_60d.price)}); bonos de 5 contactos (${formatEur(STORE_PRODUCTS.pack_5.price)}) y 15 contactos (${formatEur(STORE_PRODUCTS.pack_15.price)}); gestión de visitas (${formatEur(STORE_PRODUCTS.visit_per_appointment.price)} por cita concertada o servicio VIP de ${formatEur(STORE_PRODUCTS.visit_concierge.price)}); Certificado de Inquilino Solvente (${formatEur(STORE_PRODUCTS.certificado_solvente.price)}) o pack con 10 habitaciones verificadas (${formatEur(STORE_PRODUCTS.pack_certificado_10_habs.price)}); pre-estudio con aseguradora (${formatEur(STORE_PRODUCTS.preestudio_aseguradora.price)}); y plantilla WhatsApp Pro (${formatEur(STORE_PRODUCTS.whatsapp_priority.price)}).`,
   },
   {
     number: '04',
@@ -60,7 +60,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'pagos',
     question: '¿Emitís factura?',
     answer:
-      'Sí. Todas las contrataciones generan factura oficial con tus datos fiscales (particular, autónomo o empresa), disponible para descarga directa desde tu panel en la sección de Facturas.',
+      'Sí. Todas las compras y pases contratados en la Tienda generan factura oficial con desglose de base e IVA y tus datos fiscales (particular, autónomo o empresa). Puedes consultarlas y descargarlas en cualquier momento desde Mi cuenta → Facturación.',
   },
   {
     number: '05',
@@ -68,7 +68,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'pagos',
     question: '¿Cómo se puede abonar el servicio elegido?',
     answer:
-      'Puedes abonar tu plan o servicio mediante tarjeta bancaria de forma segura directamente desde la pasarela de pago integrada al finalizar tu contratación en la plataforma.',
+      'Puedes abonar cualquier desbloqueo individual, bono, pase de acceso total o servicio de gestión de visitas mediante tarjeta bancaria de forma segura directamente desde el carrito de la Tienda virtual.',
   },
   {
     number: '06',
@@ -76,7 +76,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'servicio',
     question: '¿Cómo conseguís los pisos particulares?',
     answer:
-      'Combinamos rastreo diario de múltiples fuentes con verificación humana de nuestro equipo de House Finders. Comprobamos teléfonos, detectamos duplicados y filtramos inmobiliarias encubiertas antes de mostrártelo.',
+      'Los localizamos a mano mediante nuestro equipo humano de House Hunters (cazadores de casas), que revisan personalmente los portales inmobiliarios todos los días. NO utilizamos herramientas de inteligencia artificial ni rastreadores automáticos (bots o scrapers) que infrinjan las políticas de los portales. Cada anuncio se comprueba de forma artesanal: nuestros buscadores verifican que el teléfono sea de un particular real, descartan inmobiliarias encubiertas, eliminan anuncios repetidos y validan que la vivienda siga disponible.',
   },
   {
     number: '07',
@@ -84,7 +84,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'pagos',
     question: '¿Cuánto dura el servicio contratado?',
     answer:
-      'Los pases de la Tienda son de pago único por días naturales (1, 7, 15, 30 o 60 días), sin renovaciones automáticas. Los desbloqueos individuales y los créditos de bonos no caducan al terminar el mes. Puedes controlar siempre tu acceso activo desde la cabecera de tu cuenta.',
+      'Los pases de acceso total de la Tienda duran exactamente los días naturales que elijas (1, 7, 15, 30 o 60 días) con pago único y sin renovaciones automáticas. Los desbloqueos individuales de anuncios (0,99 €) y los créditos de bonos no caducan al cambiar de mes. Siempre puedes comprobar tu estado y tiempo restante en la barra superior de tu cuenta.',
   },
   {
     number: '08',
@@ -92,7 +92,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'acceso',
     question: 'Una vez he pagado, ¿cómo funciona?',
     answer:
-      'En cuanto se confirma el pago se activa automáticamente tu acceso. Puedes configurar tus filtros favoritos, recibir alertas de nuevos inmuebles, guardar favoritos, organizar visitas en el calendario y consultar los datos completos de contacto.',
+      'En cuanto se confirma el pago se desbloquea tu acceso de forma automática. Podrás ver los teléfonos completos, abrir WhatsApp directo con el propietario, guardar favoritos, marcar estados (contactado, descartado, no disponible, sin respuesta), configurar alertas, usar el mapa y organizar visitas en tu agenda.',
   },
   {
     number: '09',
@@ -100,7 +100,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'acceso',
     question: '¿Puedo empezar gratis antes de pagar?',
     answer:
-      `Sí. Con la cuenta gratuita (Freemium) puedes explorar los pisos y filtrar por zona, precio y tipo. Cuando encuentres un inmueble particular que te interese, puedes desbloquear solo ese contacto por ${formatEur(STORE_PRODUCTS.single_listing.price)} o activar en la Tienda un pase de acceso total desde ${formatEur(STORE_PRODUCTS.access_1d.price)}.`,
+      `Sí. Con tu cuenta gratuita (Freemium) puedes explorar el buscador, probar los filtros y utilizar gratis la herramienta solidaria «¡Gratuito! Alquiler cerca» del menú Inicio (que genera búsquedas en Google en 8 portales y redacta tu mensaje de presentación). Si después deseas ver directamente los teléfonos verificados dentro de RastreaPisos, puedes pagar solo ${formatEur(STORE_PRODUCTS.single_listing.price)} por un anuncio o activar un pase desde ${formatEur(STORE_PRODUCTS.access_1d.price)}.`,
   },
   {
     number: '10',
@@ -108,7 +108,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'acceso',
     question: '¿Cómo veo los propietarios?',
     answer:
-      'Desde la ficha de cada inmueble verificado puedes identificar si el anunciante es particular o agencia profesional, consultar el historial de cambios de precio y marcar o denunciar inmobiliarias encubiertas en un clic.',
+      'En cada ficha de inmueble indicamos claramente si el anunciante es particular o agencia profesional, cuántas propiedades publica ese mismo teléfono (detector de repeticiones) y si nuestro equipo lo ha verificado con pruebas. Además, si detectas una agencia encubierta, puedes reportarla en un clic para ayudar a toda la comunidad.',
   },
   {
     number: '11',
@@ -116,7 +116,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'acceso',
     question: '¿Qué veo al contratar el servicio?',
     answer:
-      'Acceso completo a fichas detalladas con fotos, mapa exacto o aproximado, comparativa de precios por m², valoración orientativa, filtros avanzados, gestión de llamadas/estados, alertas y calculadora de hipoteca o trámites.',
+      'Ves las fichas completas con fotos, descripción real, enlace al anuncio original cuando aplica, teléfono y WhatsApp directo del propietario, historial de cambios de precio, comparativa de precio por m² en el barrio, valoración orientativa, seguimiento de llamadas/visitas, alertas y las guías descargables Premium en HTML y PDF incluidas en los pases de acceso total.',
   },
   {
     number: '12',
@@ -124,7 +124,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'servicio',
     question: '¿De qué tipo de operación son los inmuebles?',
     answer:
-      'Trabajamos tanto alquiler (vivienda habitual, temporada y habitaciones) como venta (pisos, estudios, áticos, chalets y locales comerciales). Puedes alternar entre operaciones al instante desde los filtros.',
+      'Cubrimos tanto alquiler (vivienda habitual, temporada y habitaciones en piso compartido) como venta (pisos, estudios, áticos, dúplex, chalets, locales y garajes). Puedes alternar entre operaciones al instante desde el buscador.',
   },
   {
     number: '13',
@@ -132,7 +132,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'pagos',
     question: '¿Cómo cancelar el servicio?',
     answer:
-      'No tienes permanencia ni suscripciones con renovación automática: todos los pases y servicios de la Tienda son de pago único. Cuando termina la duración de tu pase, tu cuenta vuelve a modo gratuito sin ningún cargo adicional.',
+      'No tienes permanencia ni cuotas mensuales recurrentes: todos los pases y productos de la Tienda son de pago único sin renovación automática. Cuando finalizan los días de tu pase, tu cuenta vuelve automáticamente a modo gratuito (Freemium) sin ningún cargo extra. Si necesitas ayuda con un pedido o factura, escríbenos a info@rastreapisos.com.',
   },
   {
     number: '14',
@@ -140,7 +140,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'soporte',
     question: '¿Cumplís la ley de protección de datos?',
     answer:
-      'Sí. Tratamos la información conforme al Reglamento General de Protección de Datos (RGPD) y la normativa española vigente (LOPDGDD), aplicando medidas de seguridad y acceso controlado sobre tus datos de cuenta.',
+      'Sí. Tratamos todos los datos personales conforme al Reglamento General de Protección de Datos (RGPD) europeo y la ley orgánica española (LOPDGDD), aplicando cifrado, control de acceso y uso responsable de tu cuenta.',
   },
   {
     number: '15',
@@ -148,7 +148,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'soporte',
     question: '¿Tenéis soporte?',
     answer:
-      'Sí. Dispones de soporte directo por correo (info@rastreapisos.com), teléfono (+34 691 24 01 41), WhatsApp y sistema interno de tickets de ayuda dentro de tu cuenta.',
+      'Sí. Puedes contactar con nuestro equipo por correo (info@rastreapisos.com), teléfono (+34 691 24 01 41), WhatsApp y mediante el sistema interno de tickets de ayuda dentro de tu panel de cuenta.',
   },
   {
     number: '16',
@@ -156,7 +156,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'soporte',
     question: '¿Tenéis oficina física?',
     answer:
-      'Sí. Nuestra oficina está en Gran Vía Marqués del Turia, 49, 1.ª planta, Oficina 1, 46005 Valencia, donde atendemos consultas y asesoramiento presencial con cita previa.',
+      'Sí. Nuestra sede física está en Gran Vía Marqués del Turia, 49, 1.ª planta, Oficina 1, 46005 Valencia, donde atendemos consultas y citas presenciales con cita previa.',
   },
   {
     number: '17',
@@ -164,15 +164,15 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'soporte',
     question: '¿Dais formación o guías de uso?',
     answer:
-      'Sí. Además de los recorridos guiados interactivos dentro de la propia aplicación, todos los pases de acceso total de la Tienda incluyen nuestras guías descargables Premium en HTML y PDF.',
+      'Sí. Dispones de recorridos guiados interactivos paso a paso dentro de la propia aplicación, artículos prácticos de actualidad inmobiliaria y, en todos los pases de acceso total de la Tienda, nuestras guías descargables Premium en HTML y PDF con mensajes listos para copiar y listas de comprobación.',
   },
   {
     number: '18',
     id: 'rp-faq-18',
     category: 'acceso',
-    question: '¿Puedo filtrar los pisos para quedarme con lo que busco?',
+    question: '¿Cuántos filtros tiene RastreaPisos y cuáles son?',
     answer:
-      'Por supuesto. Puedes filtrar por operación, tipo de inmueble, provincia, barrio, precio, superficie, habitaciones, baños, ascensor, terraza, amueblado, mascotas, dibujar tu zona en el mapa y guardar búsquedas con alertas.',
+      'RastreaPisos cuenta con 28 filtros combinables (además del selector de operación Alquiler/Venta y dibujo libre o radio en el mapa): 1) Tipo de inmueble (piso, estudio, ático, chalet, habitación, local...), 2) Provincia, 3) Ciudad o localidad, 4) Barrio o distrito, 5) Precio mínimo, 6) Precio máximo, 7) Fecha de publicación desde, 8) Fecha de publicación hasta, 9) Referencia del anuncio, 10) Teléfono del anunciante, 11) Solo favoritos, 12) Ocultar contactados, 13) Ocultar descartados, 14) Ocultar no disponibles, 15) Ocultar sin respuesta, 16) Ocultar rechazados, 17) Ocultar inmobiliarias encubiertas, 18) Solo verificados, 19) Solo contactables por WhatsApp, 20) Solo con respuesta del propietario, 21) Filtro de repetición de anuncios por teléfono/propietario, 22) Filtro de fotos (todos, con fotos o sin fotos), 23) Portal de origen, 24) Número de habitaciones, 25) Número de baños, 26) Ascensor, 27) Rango de superficie (m²) y 28) Extras y características (terraza, aire acondicionado, amueblado, mascotas, garaje, exterior, etc.).',
   },
   {
     number: '19',
@@ -180,7 +180,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'acceso',
     question: '¿Puedo ver las valoraciones de los precios de los pisos y comparar para elegir?',
     answer:
-      'Sí. Cada anuncio muestra el precio por m² y posibles bajadas de precio, y dispones de nuestra herramienta "Valora tu casa" y resúmenes por distrito para comparar si una vivienda está en línea con el mercado.',
+      'Sí. Cada anuncio muestra el precio por m² y el historial de bajadas de precio. Además, puedes consultar la comparativa media por distrito y usar nuestro tasador orientativo basado en comparables reales del catálogo para saber al instante si un piso está caro, en precio o es una buena oportunidad.',
   },
   {
     number: '20',
@@ -188,7 +188,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'acceso',
     question: '¿Puedo ver los teléfonos de los propietarios?',
     answer:
-      'Sí, en los anuncios verificados incluidos en tu plan activo puedes consultar los datos de contacto disponibles para llamar o escribir directamente por WhatsApp sin intermediarios innecesarios.',
+      `Sí. Con cualquier desbloqueo individual (${formatEur(STORE_PRODUCTS.single_listing.price)}), bono de contactos o pase de acceso total de la Tienda (desde ${formatEur(STORE_PRODUCTS.access_1d.price)} hasta ${formatEur(STORE_PRODUCTS.access_60d.price)}), puedes consultar el teléfono completo del propietario y escribirle directamente por WhatsApp sin intermediarios.`,
   },
 ];
 
