@@ -5,9 +5,11 @@ import {
   Plus,
   RotateCcw,
   ShieldCheck,
+  ShoppingCart,
   Trash2,
   Upload,
 } from 'lucide-react';
+import { STORE_PRODUCTS, formatEur } from '../lib/store';
 import type { AppView } from '../types';
 import {
   DEFAULT_COLLABORATORS,
@@ -311,6 +313,14 @@ export function CollaboratorsView({
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
+                  onClick={() => onNavigate('tienda')}
+                  className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#ff4d36] px-5 text-sm font-bold text-white transition-colors hover:bg-[#e13c26]"
+                >
+                  <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+                  <span>Ir a la Tienda</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => onNavigate('que-es')}
                   className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#06143d] px-5 text-sm font-bold text-white transition-colors hover:bg-[#102566]"
                 >
@@ -574,6 +584,32 @@ export function CollaboratorsView({
             })}
           </div>
         )}
+      </section>
+
+      {/* Real Store Tariffs CTA */}
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:pb-20">
+        <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#06143d] p-7 text-white sm:flex-row sm:items-center lg:p-9">
+          <div>
+            <p className="text-xs font-extrabold tracking-wide text-[#ff7a66] uppercase">
+              Tarifas reales de la Tienda · IVA incluido
+            </p>
+            <h3 className="mt-1 text-xl font-extrabold sm:text-2xl">
+              Todos los servicios de búsqueda y solvencia en un solo sitio
+            </h3>
+            <p className="mt-1.5 text-sm text-[#cbd5e1] tabular-nums">
+              Contacto individual {formatEur(STORE_PRODUCTS.single_listing.price)} · Pases de 1 a 60 días ({formatEur(STORE_PRODUCTS.access_1d.price)}–{formatEur(STORE_PRODUCTS.access_60d.price)}) · Certificado Solvente {formatEur(STORE_PRODUCTS.certificado_solvente.price)} · Pre-estudio aseguradora {formatEur(STORE_PRODUCTS.preestudio_aseguradora.price)}.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('tienda')}
+            className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[#ff4d36] px-5 text-sm font-bold text-white transition-colors hover:bg-[#e13c26]"
+          >
+            <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+            <span>Ver tarifas en la Tienda</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
       </section>
     </div>
   );

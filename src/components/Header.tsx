@@ -475,7 +475,6 @@ export function Header({
   const isVerifierRole = userInfo?.roleLabel === 'Verificador';
   const isCaptadorRole = userInfo?.roleLabel === 'Captador';
   const isOwnerRole = userInfo?.roleLabel === 'Propietario';
-  const isInmobiliariaRole = userInfo?.roleLabel === 'Inmobiliaria';
   const isPartnerRestrictedRole =
     userInfo?.roleLabel === 'Distribuidor' ||
     userInfo?.roleLabel === 'Afiliado' ||
@@ -965,34 +964,6 @@ export function Header({
               >
                 Buscar
               </button>
-              {!isInmobiliariaRole && (
-                <>
-                  <button
-                    type="button"
-                    data-testid="nav-valora-btn"
-                    onClick={() => handleSelect('valora-tu-casa')}
-                    className={`hidden rounded-lg px-2.5 py-1.5 whitespace-nowrap text-sm font-semibold transition-all xl:inline-block ${
-                      currentView === 'valora-tu-casa'
-                        ? 'bg-[#fff1ee] text-[#ff4d36] hover:bg-[#ff4d36] hover:text-white'
-                        : 'text-[#4f6278] hover:bg-[#ff4d36] hover:text-white'
-                    }`}
-                  >
-                    Valora
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="nav-compradores-btn"
-                    onClick={() => handleSelect('compradores')}
-                    className={`hidden rounded-lg px-2.5 py-1.5 whitespace-nowrap text-sm font-semibold transition-all xl:inline-block ${
-                      currentView === 'compradores'
-                        ? 'bg-[#fff1ee] text-[#ff4d36] hover:bg-[#ff4d36] hover:text-white'
-                        : 'text-[#4f6278] hover:bg-[#ff4d36] hover:text-white'
-                    }`}
-                  >
-                    Compradores
-                  </button>
-                </>
-              )}
               <button
                 type="button"
                 data-tour="store-nav"

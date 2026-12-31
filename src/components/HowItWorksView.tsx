@@ -11,7 +11,10 @@ import {
   Search,
   Send,
   ShieldCheck,
+  ShoppingCart,
 } from 'lucide-react';
+import { STORE_PRODUCTS, formatEur } from '../lib/store';
+import { StoreTariffsBand } from './StoreTariffsBand';
 import type { AppView } from '../types';
 
 interface HowItWorksViewProps {
@@ -66,10 +69,10 @@ const QUICK_DESTINATIONS: {
     icon: Search,
   },
   {
-    title: 'Planes y tarifas',
-    description: 'Compara Oro, Diamante y Business según tu perfil.',
-    view: 'planes',
-    icon: ClipboardCheck,
+    title: 'Tienda y tarifas reales',
+    description: `Desde ${formatEur(STORE_PRODUCTS.single_listing.price)} por anuncio o acceso total desde ${formatEur(STORE_PRODUCTS.access_1d.price)} hasta ${formatEur(STORE_PRODUCTS.access_60d.price)}.`,
+    view: 'tienda',
+    icon: ShoppingCart,
   },
   {
     title: 'Certificado de Solvencia',
@@ -107,11 +110,12 @@ export function HowItWorksView({ onNavigate }: HowItWorksViewProps) {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  data-testid="como-funciona-cta-planes"
-                  onClick={() => onNavigate('planes')}
+                  data-testid="como-funciona-cta-tienda"
+                  onClick={() => onNavigate('tienda')}
                   className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-lg bg-[#ff4d36] px-6 text-sm font-bold text-white transition-colors hover:bg-[#e13c26]"
                 >
-                  <span>Ver planes y empezar</span>
+                  <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+                  <span>Ver tarifas en la Tienda</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <button
@@ -260,6 +264,14 @@ export function HowItWorksView({ onNavigate }: HowItWorksViewProps) {
         </div>
       </section>
 
+      {/* Live Store Tariffs */}
+      <StoreTariffsBand
+        onNavigate={onNavigate}
+        compact
+        title="¿Cuánto cuesta encontrar pisos de particulares?"
+        subtitle="Elige entre pagar un único anuncio en cuenta gratuita, un pase temporal de acceso total o que nuestro equipo gestione las visitas por ti."
+      />
+
       {/* Quick Destinations */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -322,10 +334,11 @@ export function HowItWorksView({ onNavigate }: HowItWorksViewProps) {
           <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
             <button
               type="button"
-              onClick={() => onNavigate('planes')}
+              onClick={() => onNavigate('tienda')}
               className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#ff4d36] px-5 text-sm font-bold text-white transition-colors hover:bg-[#e13c26]"
             >
-              <span>Ver planes</span>
+              <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+              <span>Ir a la Tienda</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
             <button

@@ -5,15 +5,19 @@ import {
   ExternalLink,
   Layers,
   ShieldCheck,
+  ShoppingCart,
   Sparkles,
   X,
   ZoomIn,
 } from 'lucide-react';
 import firstIconImg from '../assets/images/rastreapisos_first_icon_1798742514509.jpg';
+import { StoreTariffsBand } from './StoreTariffsBand';
 import type { AppView } from '../types';
 
 const YOUTUBE_PROOF_IMAGE = '/assets/aistudio/image_d11092c3.png';
 const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@pisoparticular7815';
+const SERANKING_PROOF_IMAGE = '/assets/aistudio/image_43de4f3b.png';
+const SERANKING_URL = 'https://seranking.com/';
 
 interface RastreaPisosHistoryViewProps {
   onNavigate: (view: AppView) => void;
@@ -51,7 +55,7 @@ const HISTORY_MILESTONES = [
 ] as const;
 
 export function RastreaPisosHistoryView({ onNavigate }: RastreaPisosHistoryViewProps) {
-  const [zoomOpen, setZoomOpen] = useState(false);
+  const [zoomImage, setZoomImage] = useState<{ src: string; alt: string } | null>(null);
 
   return (
     <div className="bg-white text-[#06143d]">
@@ -530,7 +534,12 @@ export function RastreaPisosHistoryView({ onNavigate }: RastreaPisosHistoryViewP
                 </a>
                 <button
                   type="button"
-                  onClick={() => setZoomOpen(true)}
+                  onClick={() =>
+                    setZoomImage({
+                      src: YOUTUBE_PROOF_IMAGE,
+                      alt: 'Captura ampliada de YouTube con el vídeo de RastreaPisos publicado hace 14 años',
+                    })
+                  }
                   className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border border-[#cbd5e1] bg-white px-4 text-xs font-bold text-[#06143d] transition-colors hover:border-[#06143d]"
                 >
                   <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
@@ -542,7 +551,12 @@ export function RastreaPisosHistoryView({ onNavigate }: RastreaPisosHistoryViewP
             <div className="lg:col-span-7">
               <button
                 type="button"
-                onClick={() => setZoomOpen(true)}
+                onClick={() =>
+                  setZoomImage({
+                    src: YOUTUBE_PROOF_IMAGE,
+                    alt: 'Captura ampliada de YouTube con el vídeo de RastreaPisos publicado hace 14 años',
+                  })
+                }
                 aria-label="Ampliar captura histórica de YouTube de RastreaPisos"
                 className="group relative block w-full overflow-hidden rounded-2xl border border-[#dce3ec] bg-[#f8fafc] text-left shadow-sm transition-all hover:border-[#ff4d36]"
               >
@@ -561,6 +575,104 @@ export function RastreaPisosHistoryView({ onNavigate }: RastreaPisosHistoryViewP
                   </span>
                 </div>
               </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SE Ranking domain age proof (registered 3 Aug 2011) */}
+      <section className="border-t border-[#e2e8f0] bg-[#f8fafc] py-16 lg:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="order-2 lg:order-1 lg:col-span-7">
+              <button
+                type="button"
+                onClick={() =>
+                  setZoomImage({
+                    src: SERANKING_PROOF_IMAGE,
+                    alt: 'Captura ampliada de SE Ranking verificando que rastreapisos.com fue registrado el 3 de agosto de 2011',
+                  })
+                }
+                aria-label="Ampliar captura de antigüedad del dominio rastreapisos.com en SE Ranking"
+                className="group relative block w-full overflow-hidden rounded-2xl border border-[#dce3ec] bg-white text-left shadow-sm transition-all hover:border-[#2541ff]"
+              >
+                <img
+                  src={SERANKING_PROOF_IMAGE}
+                  alt="Resultado de SE Ranking mostrando rastreapisos.com creado el 3 ago 2011 con más de 15 años de antigüedad"
+                  className="aspect-[16/9] w-full object-cover object-top"
+                />
+                <div className="flex items-center justify-between gap-3 border-t border-[#e2e8f0] bg-white px-4 py-2.5 text-xs text-[#4f6278]">
+                  <span className="truncate font-semibold text-[#06143d]">
+                    Verificación pública en SE Ranking («rastreapisos.com»)
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 font-bold text-[#2541ff] group-hover:underline">
+                    <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Ampliar</span>
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            <div className="order-1 lg:order-2 lg:col-span-5">
+              <p className="text-sm font-semibold text-[#2541ff]">
+                Antigüedad verificada del dominio
+              </p>
+              <h2 className="mt-2 text-[clamp(1.85rem,3.2vw,2.65rem)] leading-tight font-extrabold tracking-tight text-[#06143d] [text-wrap:balance]">
+                Dominio registrado el 3 de agosto de 2011
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#4f6278]">
+                Cualquier comprobación independiente de antigüedad en{' '}
+                <strong className="font-bold text-[#06143d]">SE Ranking</strong> confirma que{' '}
+                <strong className="font-bold text-[#06143d]">rastreapisos.com</strong> lleva
+                registrado de forma continua desde{' '}
+                <strong className="font-bold text-[#06143d]">2011</strong>, sumando más de 15 años
+                de historia al servicio de particulares.
+              </p>
+
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-[#e2e8f0] bg-white p-4">
+                  <p className="text-[11px] font-bold tracking-wide text-[#64748b] uppercase">
+                    Creación
+                  </p>
+                  <p className="mt-1 text-lg font-extrabold text-[#06143d] tabular-nums">
+                    3 ago 2011
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[#e2e8f0] bg-white p-4">
+                  <p className="text-[11px] font-bold tracking-wide text-[#64748b] uppercase">
+                    Edad verificada
+                  </p>
+                  <p className="mt-1 text-lg font-extrabold text-[#2541ff] tabular-nums">
+                    +15 años
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={SERANKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="history-seranking-link"
+                  className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg bg-[#2541ff] px-4 text-xs font-bold text-white transition-colors hover:bg-[#06143d]"
+                >
+                  <span>Comprobar en SE Ranking</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomImage({
+                      src: SERANKING_PROOF_IMAGE,
+                      alt: 'Captura ampliada de SE Ranking verificando que rastreapisos.com fue registrado el 3 de agosto de 2011',
+                    })
+                  }
+                  className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border border-[#cbd5e1] bg-white px-4 text-xs font-bold text-[#06143d] transition-colors hover:border-[#06143d]"
+                >
+                  <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Ampliar captura</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -603,6 +715,14 @@ export function RastreaPisosHistoryView({ onNavigate }: RastreaPisosHistoryViewP
         </div>
       </section>
 
+      {/* Real Store Tariffs */}
+      <StoreTariffsBand
+        onNavigate={onNavigate}
+        compact
+        title="Hoy más sencillo que nunca: tarifas reales de la Tienda"
+        subtitle="Después de más de 15 años rastreando inmuebles de particulares en múltiples portales, puedes pagar solo por un anuncio suelto o activar acceso total sin suscripciones."
+      />
+
       {/* Bottom CTA */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-18">
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#06143d] p-8 text-white sm:flex-row sm:items-center lg:p-10">
@@ -611,17 +731,25 @@ export function RastreaPisosHistoryView({ onNavigate }: RastreaPisosHistoryViewP
               Seguimos creciendo junto a nuestros clientes
             </h2>
             <p className="mt-1.5 text-sm text-[#cbd5e1]">
-              Conoce las valoraciones reales o revisa cómo funciona el servicio actual.
+              Consulta las tarifas vigentes en la Tienda, lee valoraciones reales o revisa cómo funciona el servicio actual.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => onNavigate('clientes-satisfechos')}
+              onClick={() => onNavigate('tienda')}
               className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#ff4d36] px-5 text-sm font-bold text-white transition-colors hover:bg-[#e13c26]"
             >
-              <span>Clientes satisfechos</span>
+              <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+              <span>Ir a la Tienda</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('clientes-satisfechos')}
+              className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-5 text-sm font-bold text-white transition-colors hover:bg-white/20"
+            >
+              <span>Clientes satisfechos</span>
             </button>
             <button
               type="button"
@@ -634,13 +762,13 @@ export function RastreaPisosHistoryView({ onNavigate }: RastreaPisosHistoryViewP
         </div>
       </section>
 
-      {zoomOpen && (
+      {zoomImage && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Captura histórica de YouTube ampliada"
+          aria-label="Captura histórica ampliada"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setZoomOpen(false);
+            if (e.target === e.currentTarget) setZoomImage(null);
           }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#06143d]/80 p-4"
         >
@@ -648,14 +776,14 @@ export function RastreaPisosHistoryView({ onNavigate }: RastreaPisosHistoryViewP
             <button
               type="button"
               aria-label="Cerrar captura ampliada"
-              onClick={() => setZoomOpen(false)}
+              onClick={() => setZoomImage(null)}
               className="absolute top-5 right-5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#06143d] text-white hover:bg-[#ff4d36]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
             <img
-              src={YOUTUBE_PROOF_IMAGE}
-              alt="Captura ampliada de YouTube con el vídeo de RastreaPisos publicado hace 14 años"
+              src={zoomImage.src}
+              alt={zoomImage.alt}
               className="h-auto w-full rounded-xl"
             />
           </div>

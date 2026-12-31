@@ -4,9 +4,11 @@ import {
   Plus,
   RotateCcw,
   ShieldCheck,
+  ShoppingCart,
   Trash2,
   Upload,
 } from 'lucide-react';
+import { STORE_PRODUCTS, formatEur } from '../lib/store';
 import type { AppView } from '../types';
 import {
   DEFAULT_TEAM_MEMBERS,
@@ -199,6 +201,14 @@ export function TeamView({ isAdmin, adminUid, onNavigate }: TeamViewProps) {
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('tienda')}
+              className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#ff4d36] px-5 text-sm font-bold text-white transition-colors hover:bg-[#e13c26]"
+            >
+              <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+              <span>Ir a la Tienda</span>
+            </button>
             <button
               type="button"
               onClick={() => onNavigate('que-es')}
@@ -451,6 +461,32 @@ export function TeamView({ isAdmin, adminUid, onNavigate }: TeamViewProps) {
             ))}
           </div>
         )}
+      </section>
+
+      {/* Real Store Tariffs CTA */}
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:pb-20">
+        <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#06143d] p-7 text-white sm:flex-row sm:items-center lg:p-9">
+          <div>
+            <p className="text-xs font-extrabold tracking-wide text-[#ff7a66] uppercase">
+              Tarifas reales · Pago único sin suscripciones
+            </p>
+            <h3 className="mt-1 text-xl font-extrabold sm:text-2xl">
+              Nuestro equipo rastrea particulares por ti
+            </h3>
+            <p className="mt-1.5 text-sm text-[#cbd5e1] tabular-nums">
+              1 anuncio: {formatEur(STORE_PRODUCTS.single_listing.price)} · Pases acceso total: {formatEur(STORE_PRODUCTS.access_1d.price)} (1 d) a {formatEur(STORE_PRODUCTS.access_60d.price)} (60 d) · Gestión de visitas desde {formatEur(STORE_PRODUCTS.visit_per_appointment.price)}/cita.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('tienda')}
+            className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[#ff4d36] px-5 text-sm font-bold text-white transition-colors hover:bg-[#e13c26]"
+          >
+            <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+            <span>Ver tarifas en la Tienda</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
       </section>
     </div>
   );

@@ -1,5 +1,7 @@
-import { ArrowRight, Building2, CheckCircle2, GraduationCap, HeartHandshake, KeyRound, Star, Truck, Users } from 'lucide-react';
+import { ArrowRight, Building2, CheckCircle2, GraduationCap, HeartHandshake, KeyRound, ShoppingCart, Star, Truck, Users } from 'lucide-react';
 import clientsHeroImg from '../assets/images/rastreapisos_clients_hero_1798742162557.jpg';
+import { STORE_PRODUCTS, formatEur } from '../lib/store';
+import { StoreTariffsBand } from './StoreTariffsBand';
 import type { AppView } from '../types';
 
 interface SatisfiedClientsViewProps {
@@ -200,10 +202,10 @@ export function SatisfiedClientsView({ onNavigate }: SatisfiedClientsViewProps) 
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('planes')}
+              onClick={() => onNavigate('tienda')}
               className="inline-flex h-10 items-center gap-2 text-sm font-bold text-[#ff4d36] hover:underline"
             >
-              <span>Ver planes por perfil</span>
+              <span>Ver tarifas en la Tienda</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
@@ -245,6 +247,14 @@ export function SatisfiedClientsView({ onNavigate }: SatisfiedClientsViewProps) 
         </div>
       </section>
 
+      {/* Real Store Tariffs */}
+      <StoreTariffsBand
+        onNavigate={onNavigate}
+        compact
+        title="Empieza con las mismas tarifas reales de la Tienda"
+        subtitle={`Desbloquea un anuncio particular desde ${formatEur(STORE_PRODUCTS.single_listing.price)}, activa acceso total de 1 a 60 días o deja que gestionemos tus visitas.`}
+      />
+
       {/* Bottom CTA */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#06143d] p-8 text-white sm:flex-row sm:items-center lg:p-10">
@@ -253,17 +263,25 @@ export function SatisfiedClientsView({ onNavigate }: SatisfiedClientsViewProps) 
               ¿Quieres ser nuestro próximo caso de éxito?
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[#cbd5e1]">
-              Descubre cómo funciona el servicio o habla directamente con nuestro equipo en Valencia.
+              Descubre cómo funciona el servicio, revisa la Tienda virtual o habla directamente con nuestro equipo en Valencia.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => onNavigate('como-funciona')}
+              onClick={() => onNavigate('tienda')}
               className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#ff4d36] px-5 text-sm font-bold text-white transition-colors hover:bg-[#e13c26]"
             >
-              <span>Cómo funciona</span>
+              <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+              <span>Ir a la Tienda</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('como-funciona')}
+              className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-5 text-sm font-bold text-white transition-colors hover:bg-white/20"
+            >
+              <span>Cómo funciona</span>
             </button>
             <button
               type="button"

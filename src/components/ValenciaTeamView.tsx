@@ -7,9 +7,11 @@ import {
   Quote,
   RotateCcw,
   ShieldCheck,
+  ShoppingCart,
   Trash2,
   Upload,
 } from 'lucide-react';
+import { StoreTariffsBand } from './StoreTariffsBand';
 import type { AppView } from '../types';
 import valenciaTeamHeroImg from '../assets/images/rastreapisos_valencia_team_hero_1798742162290.jpg';
 import avatarResearcher from '../assets/images/team_role_researcher_1798742161843.jpg';
@@ -245,6 +247,14 @@ export function ValenciaTeamView({
               mejora constantemente nuestros servicios estando en constante evolución y crecimiento.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('tienda')}
+                className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#ff4d36] px-5 text-sm font-bold text-white transition-colors hover:bg-[#e13c26]"
+              >
+                <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+                <span>Ver tarifas en la Tienda</span>
+              </button>
               <button
                 type="button"
                 onClick={() => onNavigate('equipo')}
@@ -612,6 +622,14 @@ export function ValenciaTeamView({
           </div>
         </div>
       </section>
+
+      {/* Real Store Tariffs */}
+      <StoreTariffsBand
+        onNavigate={onNavigate}
+        compact
+        title="Tarifas reales para buscar piso en Valencia y toda España"
+        subtitle="Contrata un desbloqueo individual, un pase de acceso total o deja que nuestro equipo gestione tus visitas con propietarios particulares."
+      />
     </div>
   );
 }

@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   BellRing,
-  Check,
   Clock,
   FileSearch,
   Home,
@@ -12,8 +11,10 @@ import {
   Rocket,
   Search,
   ShieldCheck,
+  ShoppingCart,
   Users,
 } from 'lucide-react';
+import { StoreTariffsBand } from './StoreTariffsBand';
 import type { AppView } from '../types';
 
 interface WhatIsRastreaPisosViewProps {
@@ -123,54 +124,6 @@ const METRICS = [
   },
 ];
 
-const PRICING_PLANS = [
-  {
-    id: 'oro',
-    name: 'Oro',
-    price: '35',
-    cadence: 'al mes',
-    tagline: 'Ideal para personas que buscan habitación o vivienda individual.',
-    features: [
-      '1 usuario activo',
-      '1 localidad preferida',
-      'Soporte por WhatsApp',
-      'Incluye manual y checklists',
-    ],
-    ctaClass: 'bg-[#2541ff] hover:bg-[#1a31d6] text-white',
-    featured: false,
-  },
-  {
-    id: 'diamante',
-    name: 'Diamante',
-    price: '69',
-    cadence: 'al mes',
-    tagline: 'Pensado para parejas, familias y estudiantes que quieren rapidez.',
-    features: [
-      '3 usuarios en el equipo',
-      '5 localidades a la vez',
-      'Soporte por WhatsApp y alertas al móvil',
-      'Incluye manual y guías completas',
-    ],
-    ctaClass: 'bg-[#06143d] hover:bg-[#102566] text-white',
-    featured: true,
-  },
-  {
-    id: 'business',
-    name: 'Business',
-    price: '119',
-    cadence: 'al mes · sin permanencia',
-    tagline: 'La opción para agencias, mudanzas, reformas y empresas del sector.',
-    features: [
-      'Acceso preferente a oportunidades',
-      'Toda la provincia y 5 usuarios',
-      'CRM, soporte telefónico y formación',
-      'Manual operativo incluido',
-    ],
-    ctaClass: 'bg-[#ff4d36] hover:bg-[#e13c26] text-white',
-    featured: false,
-  },
-];
-
 export function WhatIsRastreaPisosView({
   onNavigate,
   totalListingsCount,
@@ -204,11 +157,12 @@ export function WhatIsRastreaPisosView({
               </button>
               <button
                 type="button"
-                data-testid="que-es-cta-planes"
-                onClick={() => onNavigate('planes')}
+                data-testid="que-es-cta-tienda"
+                onClick={() => onNavigate('tienda')}
                 className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-lg bg-[#06143d] px-6 text-sm font-bold text-white transition-colors hover:bg-[#102566]"
               >
-                <span>Ver planes</span>
+                <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+                <span>Ver tarifas en la Tienda</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
@@ -491,59 +445,12 @@ export function WhatIsRastreaPisosView({
         </div>
       </section>
 
-      {/* Pricing preview */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-[clamp(1.85rem,3vw,2.5rem)] leading-tight font-extrabold tracking-tight text-[#06143d] [text-wrap:balance]">
-            Elige el plan que encaja contigo
-          </h2>
-          <p className="mt-3 text-base text-[#4f6278]">
-            Desde búsquedas individuales hasta equipos profesionales. Sin complicaciones.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {PRICING_PLANS.map((plan) => (
-            <article
-              key={plan.id}
-              className={`flex flex-col justify-between rounded-2xl border p-7 ${
-                plan.featured
-                  ? 'border-[#06143d] bg-[#f8fafc] shadow-sm'
-                  : 'border-[#e2e8f0] bg-white'
-              }`}
-            >
-              <div>
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-xl font-extrabold text-[#06143d]">{plan.name}</h3>
-                  <span className="text-xs font-medium text-[#64748b]">{plan.cadence}</span>
-                </div>
-                <p className="mt-3 text-4xl font-extrabold tracking-tight text-[#06143d] tabular-nums">
-                  {plan.price} €
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#4f6278]">{plan.tagline}</p>
-
-                <ul className="mt-6 space-y-2.5 border-t border-[#e2e8f0] pt-5 text-sm text-[#334155]">
-                  {plan.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2541ff]" aria-hidden="true" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onNavigate('planes')}
-                className={`mt-8 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg text-sm font-bold transition-colors ${plan.ctaClass}`}
-              >
-                <span>Ver detalle y contratar</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </article>
-          ))}
-        </div>
-      </section>
+      {/* Real Store Tariffs */}
+      <StoreTariffsBand
+        onNavigate={onNavigate}
+        title="Tarifas reales de la Tienda para particulares"
+        subtitle="Explora gratis y paga solo cuando quieras contactar con propietarios particulares anunciados en múltiples portales. Acceso suelto, pases de 1 a 60 días o gestión de visitas."
+      />
 
       {/* Brand Contact Band */}
       <section className="bg-[#06143d] py-14 text-white">

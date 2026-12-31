@@ -9,8 +9,10 @@ import {
   Plus,
   Search,
   Send,
+  ShoppingCart,
   X,
 } from 'lucide-react';
+import { STORE_PRODUCTS, formatEur } from '../lib/store';
 import type { AppView } from '../types';
 
 interface RastreaPisosFaqViewProps {
@@ -50,7 +52,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'pagos',
     question: '¿Cuánto cuesta el servicio?',
     answer:
-      'Contamos con acceso gratuito para explorar el catálogo y planes mensuales claros según tu perfil: Oro (35 €/mes para 1 usuario y 1 localidad), Diamante (69 €/mes para 3 usuarios y hasta 5 localidades) y Business (119 €/mes sin permanencia para equipos y empresas).',
+      `Explorar el buscador es gratis (cuenta Freemium). Cuando quieras contactar con propietarios particulares anunciados en múltiples portales, las tarifas reales de la Tienda (IVA incl., pago único y sin renovaciones) son: anuncio individual por ${formatEur(STORE_PRODUCTS.single_listing.price)}; pases de acceso total a todos los contactos de 1 día (${formatEur(STORE_PRODUCTS.access_1d.price)}), 7 días (${formatEur(STORE_PRODUCTS.access_7d.price)}), 15 días (${formatEur(STORE_PRODUCTS.access_15d.price)}), 30 días (${formatEur(STORE_PRODUCTS.access_30d.price)}) o 60 días (${formatEur(STORE_PRODUCTS.access_60d.price)}); bonos de 5 contactos (${formatEur(STORE_PRODUCTS.pack_5.price)}) y 15 contactos (${formatEur(STORE_PRODUCTS.pack_15.price)}); gestión de visitas (${formatEur(STORE_PRODUCTS.visit_per_appointment.price)} por cita concertada o servicio VIP de ${formatEur(STORE_PRODUCTS.visit_concierge.price)}); Certificado de Inquilino Solvente (${formatEur(STORE_PRODUCTS.certificado_solvente.price)}) o pack con 10 habitaciones verificadas (${formatEur(STORE_PRODUCTS.pack_certificado_10_habs.price)}); pre-estudio con aseguradora (${formatEur(STORE_PRODUCTS.preestudio_aseguradora.price)}); y plantilla WhatsApp Pro (${formatEur(STORE_PRODUCTS.whatsapp_priority.price)}).`,
   },
   {
     number: '04',
@@ -82,7 +84,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'pagos',
     question: '¿Cuánto dura el servicio contratado?',
     answer:
-      'La suscripción funciona por ciclos mensuales renovables o según la modalidad que elijas en la tienda. Puedes controlar en todo momento los días activos de tu plan desde la cabecera de tu cuenta.',
+      'Los pases de la Tienda son de pago único por días naturales (1, 7, 15, 30 o 60 días), sin renovaciones automáticas. Los desbloqueos individuales y los créditos de bonos no caducan al terminar el mes. Puedes controlar siempre tu acceso activo desde la cabecera de tu cuenta.',
   },
   {
     number: '08',
@@ -96,9 +98,9 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     number: '09',
     id: 'rp-faq-09',
     category: 'acceso',
-    question: '¿Cuántas personas podemos acceder?',
+    question: '¿Puedo empezar gratis antes de pagar?',
     answer:
-      'Depende del plan elegido: el plan Oro permite 1 usuario activo, el plan Diamante hasta 3 usuarios (ideal para parejas, familias o compañeros) y el plan Business incluye hasta 5 usuarios con CRM compartido.',
+      `Sí. Con la cuenta gratuita (Freemium) puedes explorar los pisos y filtrar por zona, precio y tipo. Cuando encuentres un inmueble particular que te interese, puedes desbloquear solo ese contacto por ${formatEur(STORE_PRODUCTS.single_listing.price)} o activar en la Tienda un pase de acceso total desde ${formatEur(STORE_PRODUCTS.access_1d.price)}.`,
   },
   {
     number: '10',
@@ -130,7 +132,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'pagos',
     question: '¿Cómo cancelar el servicio?',
     answer:
-      'No tienes permanencia. Puedes solicitar la baja antes de la siguiente renovación desde tu panel de facturación o escribiéndonos a info@rastreapisos.com y te confirmaremos la cancelación por correo.',
+      'No tienes permanencia ni suscripciones con renovación automática: todos los pases y servicios de la Tienda son de pago único. Cuando termina la duración de tu pase, tu cuenta vuelve a modo gratuito sin ningún cargo adicional.',
   },
   {
     number: '14',
@@ -146,7 +148,7 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     category: 'soporte',
     question: '¿Tenéis soporte?',
     answer:
-      'Sí. Dispones de soporte directo por correo (info@rastreapisos.com), teléfono (+34 691 24 01 41), WhatsApp en los planes activos y sistema interno de tickets de ayuda dentro de tu cuenta.',
+      'Sí. Dispones de soporte directo por correo (info@rastreapisos.com), teléfono (+34 691 24 01 41), WhatsApp y sistema interno de tickets de ayuda dentro de tu cuenta.',
   },
   {
     number: '16',
@@ -160,9 +162,9 @@ const SERVICE_FAQ_ITEMS: ServiceFaqItem[] = [
     number: '17',
     id: 'rp-faq-17',
     category: 'soporte',
-    question: '¿Dais formación?',
+    question: '¿Dais formación o guías de uso?',
     answer:
-      'Sí. Además de los recorridos guiados interactivos dentro de la propia aplicación, ofrecemos manual práctico en todos los planes y videoformación directa para equipos en el plan Business.',
+      'Sí. Además de los recorridos guiados interactivos dentro de la propia aplicación, todos los pases de acceso total de la Tienda incluyen nuestras guías descargables Premium en HTML y PDF.',
   },
   {
     number: '18',
@@ -608,10 +610,10 @@ export function RastreaPisosFaqView({ onNavigate }: RastreaPisosFaqViewProps) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigate('planes')}
-                  className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[#06143d] transition-colors hover:bg-white hover:text-[#ff4d36]"
+                  onClick={() => onNavigate('tienda')}
+                  className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[#ff4d36] transition-colors hover:bg-white hover:text-[#e13c26]"
                 >
-                  <span>Ver planes y tarifas</span>
+                  <span>Ver tarifas reales en la Tienda</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <button
@@ -631,6 +633,55 @@ export function RastreaPisosFaqView({ onNavigate }: RastreaPisosFaqViewProps) {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#dce3ec] bg-white p-6">
+              <p className="text-xs font-extrabold tracking-wide text-[#ff4d36] uppercase">
+                Tarifas reales · Pago único
+              </p>
+              <h3 className="mt-1 text-base font-extrabold text-[#06143d]">
+                Resumen de la Tienda
+              </h3>
+              <dl className="mt-3 space-y-2 border-t border-[#eef2f6] pt-3 text-xs">
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="text-[#4f6278]">1 anuncio a la carta</dt>
+                  <dd className="font-mono font-extrabold text-[#06143d] tabular-nums">
+                    {formatEur(STORE_PRODUCTS.single_listing.price)}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="text-[#4f6278]">Acceso total 1 / 7 días</dt>
+                  <dd className="font-mono font-extrabold text-[#06143d] tabular-nums">
+                    {formatEur(STORE_PRODUCTS.access_1d.price)} / {formatEur(STORE_PRODUCTS.access_7d.price)}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="text-[#4f6278]">Acceso total 15 / 30 / 60 d</dt>
+                  <dd className="font-mono font-extrabold text-[#06143d] tabular-nums">
+                    {formatEur(STORE_PRODUCTS.access_15d.price)} / {formatEur(STORE_PRODUCTS.access_30d.price)} / {formatEur(STORE_PRODUCTS.access_60d.price)}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="text-[#4f6278]">Cita concertada / VIP</dt>
+                  <dd className="font-mono font-extrabold text-[#06143d] tabular-nums">
+                    {formatEur(STORE_PRODUCTS.visit_per_appointment.price)} / {formatEur(STORE_PRODUCTS.visit_concierge.price)}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="text-[#4f6278]">Certificado Solvente</dt>
+                  <dd className="font-mono font-extrabold text-[#06143d] tabular-nums">
+                    {formatEur(STORE_PRODUCTS.certificado_solvente.price)}
+                  </dd>
+                </div>
+              </dl>
+              <button
+                type="button"
+                onClick={() => onNavigate('tienda')}
+                className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#ff4d36] text-xs font-bold text-white transition-colors hover:bg-[#e13c26]"
+              >
+                <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Ir a la Tienda</span>
+              </button>
             </div>
 
             <div className="rounded-2xl bg-[#06143d] p-6 text-white">
