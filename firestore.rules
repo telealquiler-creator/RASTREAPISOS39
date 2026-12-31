@@ -1436,5 +1436,215 @@ service cloud.firestore {
         );
       allow delete: if false;
     }
+
+    // ─── Shared Common-Denominator Property Qualities Catalog (Non-PII) ───
+    function isValidPropertyQuality(data, qualityId) {
+      return data.keys().hasAll([
+          'id',
+          'canonicalName',
+          'category',
+          'aliases',
+          'sourcePortals',
+          'usageCount',
+          'createdByUid',
+          'updatedAtServer'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'canonicalName',
+          'category',
+          'aliases',
+          'sourcePortals',
+          'usageCount',
+          'createdByUid',
+          'updatedAtServer'
+        ])
+        && data.id == qualityId
+        && isValidId(data.id)
+        && isValidString(data.canonicalName, 2, 80)
+        && isValidString(data.category, 1, 40)
+        && isValidStringList(data.aliases, 25)
+        && isValidStringList(data.sourcePortals, 12)
+        && data.usageCount is number && data.usageCount >= 0 && data.usageCount <= 1000000
+        && isValidId(data.createdByUid)
+        && data.updatedAtServer is timestamp;
+    }
+
+    match /propertyQualities/{qualityId} {
+      allow get: if isValidId(qualityId);
+      allow list: if true;
+      allow create: if isValidId(qualityId)
+        && isVerifiedUser()
+        && isValidPropertyQuality(incoming(), qualityId)
+        && incoming().updatedAtServer == request.time
+        && (isAdmin() || incoming().createdByUid == request.auth.uid);
+      allow update: if isValidId(qualityId)
+        && isVerifiedUser()
+        && isValidPropertyQuality(incoming(), qualityId)
+        && incoming().updatedAtServer == request.time
+        && (
+          isAdmin() || (
+            incoming().id == existing().id
+            && incoming().canonicalName == existing().canonicalName
+            && incoming().createdByUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'category',
+              'aliases',
+              'sourcePortals',
+              'usageCount',
+              'createdByUid',
+              'updatedAtServer'
+            ])
+          )
+        );
+      allow delete: if isValidId(qualityId) && isAdmin();
+    }
+
+    // ─── Public Collaborators Catalog (Admin add/remove) ──────────────────
+    function isValidCollaborator(data, collaboratorId) {
+      return data.keys().hasAll([
+          'id',
+          'name',
+          'category',
+          'websiteUrl',
+          'logoUrl',
+          'accentHex',
+          'order',
+          'active',
+          'updatedByUid',
+          'updatedAtServer'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'name',
+          'category',
+          'websiteUrl',
+          'logoUrl',
+          'accentHex',
+          'order',
+          'active',
+          'updatedByUid',
+          'updatedAtServer'
+        ])
+        && data.id == collaboratorId
+        && isValidId(data.id)
+        && isValidString(data.name, 2, 80)
+        && isValidString(data.category, 0, 80)
+        && isValidString(data.websiteUrl, 0, 400)
+        && isValidString(data.logoUrl, 0, 220000)
+        && isValidString(data.accentHex, 4, 16)
+        && data.order is number && data.order >= 0 && data.order <= 1000
+        && data.active is bool
+        && isValidId(data.updatedByUid)
+        && data.updatedAtServer is timestamp;
+    }
+
+    match /collaborators/{collaboratorId} {
+      allow get: if isValidId(collaboratorId);
+      allow list: if true;
+      allow create, update: if isValidId(collaboratorId)
+        && isAdmin()
+        && isValidCollaborator(incoming(), collaboratorId)
+        && incoming().updatedAtServer == request.time;
+      allow delete: if isValidId(collaboratorId) && isAdmin();
+    }
+
+    // ─── Public Team Members Catalog (Admin add/remove) ───────────────────
+    function isValidTeamMember(data, memberId) {
+      return data.keys().hasAll([
+          'id',
+          'name',
+          'role',
+          'bio',
+          'photoUrl',
+          'accentHex',
+          'order',
+          'active',
+          'updatedByUid',
+          'updatedAtServer'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'name',
+          'role',
+          'bio',
+          'photoUrl',
+          'accentHex',
+          'order',
+          'active',
+          'updatedByUid',
+          'updatedAtServer'
+        ])
+        && data.id == memberId
+        && isValidId(data.id)
+        && isValidString(data.name, 2, 100)
+        && isValidString(data.role, 2, 80)
+        && isValidString(data.bio, 0, 300)
+        && isValidString(data.photoUrl, 0, 260000)
+        && isValidString(data.accentHex, 4, 16)
+        && data.order is number && data.order >= 0 && data.order <= 1000
+        && data.active is bool
+        && isValidId(data.updatedByUid)
+        && data.updatedAtServer is timestamp;
+    }
+
+    match /teamMembers/{memberId} {
+      allow get: if isValidId(memberId);
+      allow list: if true;
+      allow create, update: if isValidId(memberId)
+        && isAdmin()
+        && isValidTeamMember(incoming(), memberId)
+        && incoming().updatedAtServer == request.time;
+      allow delete: if isValidId(memberId) && isAdmin();
+    }
+
+    // ─── Public Valencia Team Roles Catalog (Admin add/remove) ────────────
+    function isValidValenciaTeamRole(data, roleId) {
+      return data.keys().hasAll([
+          'id',
+          'roleTitle',
+          'memberName',
+          'specialty',
+          'avatarKey',
+          'customPhotoUrl',
+          'order',
+          'active',
+          'updatedByUid',
+          'updatedAtServer'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'roleTitle',
+          'memberName',
+          'specialty',
+          'avatarKey',
+          'customPhotoUrl',
+          'order',
+          'active',
+          'updatedByUid',
+          'updatedAtServer'
+        ])
+        && data.id == roleId
+        && isValidId(data.id)
+        && isValidString(data.roleTitle, 2, 80)
+        && isValidString(data.memberName, 0, 100)
+        && isValidString(data.specialty, 0, 180)
+        && data.avatarKey in ['researcher', 'advisor', 'negotiator', 'coordinator', 'scout', 'verifier', 'closer', 'concierge']
+        && isValidString(data.customPhotoUrl, 0, 260000)
+        && data.order is number && data.order >= 0 && data.order <= 1000
+        && data.active is bool
+        && isValidId(data.updatedByUid)
+        && data.updatedAtServer is timestamp;
+    }
+
+    match /valenciaTeamRoles/{roleId} {
+      allow get: if isValidId(roleId);
+      allow list: if true;
+      allow create, update: if isValidId(roleId)
+        && isAdmin()
+        && isValidValenciaTeamRole(incoming(), roleId)
+        && incoming().updatedAtServer == request.time;
+      allow delete: if isValidId(roleId) && isAdmin();
+    }
   }
 }

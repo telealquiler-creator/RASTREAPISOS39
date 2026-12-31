@@ -210,6 +210,15 @@ import {
   saveAgencyAdsSettingsLocal,
 } from './lib/agencyAds';
 import { PlansByProfileView } from './components/PlansByProfileView';
+import { WhatIsRastreaPisosView } from './components/WhatIsRastreaPisosView';
+import { HowItWorksView } from './components/HowItWorksView';
+import { RastreaPisosFaqView } from './components/RastreaPisosFaqView';
+import { CollaboratorsView } from './components/CollaboratorsView';
+import { TeamView } from './components/TeamView';
+import { ValenciaTeamView } from './components/ValenciaTeamView';
+import { SatisfiedClientsView } from './components/SatisfiedClientsView';
+import { RastreaPisosHistoryView } from './components/RastreaPisosHistoryView';
+import { SocialLinksRow } from './components/SocialLinksRow';
 import {
   RoutePlannerModal,
   type RoutePlannerTarget,
@@ -566,6 +575,14 @@ export default function App() {
       rawView === 'barrios' ||
       rawView === 'agencia' ||
       rawView === 'planes' ||
+      rawView === 'que-es' ||
+      rawView === 'como-funciona' ||
+      rawView === 'faq-rastreapisos' ||
+      rawView === 'colaboradores' ||
+      rawView === 'equipo' ||
+      rawView === 'equipo-valencia' ||
+      rawView === 'clientes-satisfechos' ||
+      rawView === 'historia-rastreapisos' ||
       rawView === 'hipoteca' ||
       rawView === 'prueba-gratis' ||
       rawView === 'mis-propiedades' ||
@@ -7235,6 +7252,12 @@ export default function App() {
               handleRequestNearby(DEFAULT_NEARBY_RADIUS_KM);
             }}
             onSearchByRefOrPhone={handleSearchByRefOrPhoneFromHome}
+            showRastreaInfoLinks={
+              Boolean(user) &&
+              (effectiveIsAdmin ||
+                accountData?.profile.role === 'central' ||
+                accountData?.profile.role === 'cliente')
+            }
           />
         ) : currentView === 'valora-tu-casa' ? (
           <PropertyValuationView
@@ -7356,6 +7379,99 @@ export default function App() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />
+        ) : currentView === 'que-es' ||
+          currentView === 'como-funciona' ||
+          currentView === 'faq-rastreapisos' ||
+          currentView === 'colaboradores' ||
+          currentView === 'equipo' ||
+          currentView === 'equipo-valencia' ||
+          currentView === 'clientes-satisfechos' ||
+          currentView === 'historia-rastreapisos' ? (
+          Boolean(user) &&
+          (effectiveIsAdmin ||
+            accountData?.profile.role === 'central' ||
+            accountData?.profile.role === 'cliente') ? (
+            currentView === 'que-es' ? (
+              <WhatIsRastreaPisosView
+                totalListingsCount={unifiedCatalogListings.length}
+                onNavigate={(view) => {
+                  setCurrentView(view);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            ) : currentView === 'como-funciona' ? (
+              <HowItWorksView
+                onNavigate={(view) => {
+                  setCurrentView(view);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            ) : currentView === 'faq-rastreapisos' ? (
+              <RastreaPisosFaqView
+                onNavigate={(view) => {
+                  setCurrentView(view);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            ) : currentView === 'colaboradores' ? (
+              <CollaboratorsView
+                isAdmin={effectiveIsAdmin}
+                adminUid={user?.uid}
+                onNavigate={(view) => {
+                  setCurrentView(view);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            ) : currentView === 'equipo' ? (
+              <TeamView
+                isAdmin={effectiveIsAdmin}
+                adminUid={user?.uid}
+                onNavigate={(view) => {
+                  setCurrentView(view);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            ) : currentView === 'equipo-valencia' ? (
+              <ValenciaTeamView
+                isAdmin={effectiveIsAdmin}
+                adminUid={user?.uid}
+                onNavigate={(view) => {
+                  setCurrentView(view);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            ) : currentView === 'clientes-satisfechos' ? (
+              <SatisfiedClientsView
+                onNavigate={(view) => {
+                  setCurrentView(view);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            ) : (
+              <RastreaPisosHistoryView
+                onNavigate={(view) => {
+                  setCurrentView(view);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            )
+          ) : (
+            <div className="mx-auto my-12 max-w-xl rounded-2xl border border-[#dce3ec] bg-white p-8 text-center">
+              <h2 className="font-display text-xl font-extrabold text-[#0f2342]">
+                Sección reservada para clientes y administración
+              </h2>
+              <p className="mt-2 text-sm text-[#4f6278]">
+                Este apartado del menú Inicio solo está disponible para usuarios Cliente (Freemium y Premium) y administradores.
+              </p>
+              <button
+                type="button"
+                onClick={() => setCurrentView('inicio')}
+                className="mt-5 h-10 rounded-xl bg-[#0f2342] px-5 text-xs font-extrabold text-white transition-colors hover:bg-[#ff4d36]"
+              >
+                Volver a inicio
+              </button>
+            </div>
+          )
         ) : currentView === 'hipoteca' ? (
           <MortgageCalculatorView
             onBackToAccount={() => {
@@ -9696,10 +9812,15 @@ export default function App() {
 
       {currentView !== 'inicio' && (
         <footer className="mx-auto mt-8 max-w-6xl border-t border-[#dce3ec] px-4 py-5 text-center text-[11px] leading-relaxed text-[#64748b]">
-          RastreaPisos es un servicio de información y curación de contactos verificados de
-          alquiler; no somos una inmobiliaria con llaves propias ni garantizamos el cierre
-          del contrato. Sin renovaciones automáticas: baja inmediata de comunicaciones
-          respondiendo <strong className="text-[#0f2342]">BAJA</strong> por WhatsApp.
+          <p>
+            RastreaPisos es un servicio de información y curación de contactos verificados de
+            alquiler; no somos una inmobiliaria con llaves propias ni garantizamos el cierre
+            del contrato. Sin renovaciones automáticas: baja inmediata de comunicaciones
+            respondiendo <strong className="text-[#0f2342]">BAJA</strong> por WhatsApp.
+          </p>
+          <div className="mt-4">
+            <SocialLinksRow compact align="center" />
+          </div>
         </footer>
       )}
     </div>

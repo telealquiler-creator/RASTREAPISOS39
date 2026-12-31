@@ -1061,9 +1061,11 @@ export function VerifierPanel({
       try {
         cropped = await cropPhotoRegionsFromDataUrl(sourceDataUrl, data.photoRegions, {
           maxWidth: 960,
-          quality: 0.8,
-          maxCount: 16,
+          quality: 0.84,
+          maxCount: 30,
           slices: slicesForCrop,
+          sourcePortal: data.sourcePortal,
+          watermarkMode: 'auto',
         });
       } catch {
         cropped = [];

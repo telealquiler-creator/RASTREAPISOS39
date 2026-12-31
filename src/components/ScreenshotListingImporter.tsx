@@ -17,9 +17,17 @@ import {
   type CroppedListingPhoto,
   type ExtractedScreenshotPayload,
   type PreparedListingScreenshot,
+  type WatermarkMode,
   cropPhotoRegionsFromDataUrl,
   prepareListingScreenshotFile,
+  stampInversimediaWatermarkOnDataUrl,
 } from '../lib/screenshotPhotoCrop';
+import {
+  loadLocalQualitiesCatalog,
+  reconcileAndUpsertQualities,
+  saveLocalQualitiesCatalog,
+  upsertQualitiesToFirestore,
+} from '../lib/propertyQualities';
 
 export type ExtractApplyMode = 'both' | 'data' | 'photos';
 
@@ -91,6 +99,8 @@ interface ScreenshotListingImporterProps {
     data: ExtractedScreenshotPayload;
     photos: CroppedListingPhoto[];
     mode?: ExtractApplyMode;
+    newlyCreatedQualities?: string[];
+    canonicalFeatures?: string[];
   }) => void;
 }
 
@@ -182,6 +192,7 @@ export function ScreenshotListingImporter({
   const [appliedCount, setAppliedCount] = useState<number | null>(null);
   const [isDraggingOver, setIsDraggingOver] = useState(false);
   const [pasteFocused, setPasteFocused] = useState(false);
+  const [watermarkMode, setWatermarkMode] = useState<WatermarkMode>('auto');
 
   const analyzing = analyzingMode !== null;
 
@@ -279,9 +290,11 @@ export function ScreenshotListingImporter({
             data.photoRegions,
             {
               maxWidth: 960,
-              quality: 0.8,
-              maxCount: 16,
+              quality: 0.84,
+              maxCount: 30,
               slices: screenshotSlices.length > 0 ? screenshotSlices : undefined,
+              sourcePortal: data.sourcePortal,
+              watermarkMode,
             }
           );
         } catch {
@@ -289,7 +302,32 @@ export function ScreenshotListingImporter({
         }
       }
 
-      setExtractedData(data);
+      // Reconcile extracted featuresList into the shared deduplicated "denominador común" catalog
+      let newlyCreatedQualities: string[] = [];
+      let mergedQualitiesCount = 0;
+      let canonicalFeatures: string[] = Array.isArray(data.featuresList) ? data.featuresList : [];
+      if (mode !== 'photos' && Array.isArray(data.featuresList) && data.featuresList.length > 0) {
+        const currentCatalog = loadLocalQualitiesCatalog();
+        const reconciled = reconcileAndUpsertQualities(
+          currentCatalog,
+          data.featuresList,
+          data.sourcePortal || 'Otro'
+        );
+        saveLocalQualitiesCatalog(reconciled.nextCatalog);
+        newlyCreatedQualities = reconciled.newlyCreated.map((q) => q.canonicalName);
+        mergedQualitiesCount = reconciled.mergedCount;
+        canonicalFeatures = reconciled.canonicalLabels;
+        if (reconciled.newlyCreated.length > 0 || reconciled.matchedRecords.length > 0) {
+          void upsertQualitiesToFirestore([
+            ...reconciled.newlyCreated,
+            ...reconciled.matchedRecords,
+          ]).catch(() => {
+            // Keep local catalog update when offline/unauthenticated
+          });
+        }
+      }
+
+      setExtractedData({ ...data, featuresList: canonicalFeatures });
       if (mode === 'both' || mode === 'photos') {
         setExtractedPhotos(cropped);
         setAppliedCount(cropped.length);
@@ -299,16 +337,35 @@ export function ScreenshotListingImporter({
       }
 
       onApplyExtracted({
-        data: mode === 'photos' ? {} : data,
+        data: mode === 'photos' ? {} : { ...data, featuresList: canonicalFeatures },
         photos: mode === 'data' ? extractedPhotos : cropped,
         mode,
+        newlyCreatedQualities,
+        canonicalFeatures,
       });
 
       const portalLabel = data.sourcePortal ? ` [${data.sourcePortal}]` : '';
+      const watermarkHint =
+        watermarkMode === 'none'
+          ? ''
+          : ' Logo INVERSIMEDIA aplicado sobre la marca de agua.';
+      const qualityHintParts: string[] = [];
+      if (newlyCreatedQualities.length > 0) {
+        qualityHintParts.push(
+          `+${newlyCreatedQualities.length} calidad${newlyCreatedQualities.length === 1 ? '' : 'es'} nueva${newlyCreatedQualities.length === 1 ? '' : 's'} creada${newlyCreatedQualities.length === 1 ? '' : 's'} en la BD`
+        );
+      }
+      if (mergedQualitiesCount > 0) {
+        qualityHintParts.push(
+          `${mergedQualitiesCount} repetida${mergedQualitiesCount === 1 ? '' : 's'} fusionada${mergedQualitiesCount === 1 ? '' : 's'}`
+        );
+      }
+      const qualityHint = qualityHintParts.length > 0 ? ` (${qualityHintParts.join(', ')}).` : '';
+
       if (mode === 'photos') {
         setSummary(
           cropped.length > 0
-            ? `Se extrajeron y cargaron ${cropped.length} fotografía${cropped.length === 1 ? '' : 's'} desde la imagen${portalLabel}.`
+            ? `Se extrajeron y cargaron ${cropped.length} fotografía${cropped.length === 1 ? '' : 's'} desde la galería${portalLabel}.${watermarkHint}`
             : `No se detectaron fotos separables en esta captura${portalLabel}. Puedes subirlas manualmente debajo.`
         );
       } else if (mode === 'data') {
@@ -316,15 +373,16 @@ export function ScreenshotListingImporter({
           ? ` Teléfono detectado: ${data.phoneFull}.`
           : '';
         setSummary(
-          `${data.summary || 'Datos cargados en el formulario'}${portalLabel}.${contactHint}`
+          `${data.summary || 'Datos cargados en el formulario'}${portalLabel}.${contactHint}${qualityHint}`
         );
       } else {
         const parts: string[] = [];
         if (data.summary) parts.push(`${data.summary}${portalLabel}`);
         if (data.phoneFull) parts.push(`Tel. detectado: ${data.phoneFull}.`);
+        if (qualityHint) parts.push(qualityHint.trim());
         parts.push(
           cropped.length > 0
-            ? `${cropped.length} foto${cropped.length === 1 ? '' : 's'} separada${cropped.length === 1 ? '' : 's'} añadida${cropped.length === 1 ? '' : 's'} a la ficha.`
+            ? `${cropped.length} foto${cropped.length === 1 ? '' : 's'} separada${cropped.length === 1 ? '' : 's'} añadida${cropped.length === 1 ? '' : 's'} a la ficha.${watermarkHint}`
             : 'Datos rellenados. No se detectaron fotos recortables en esta captura; puedes subirlas aparte.'
         );
         setSummary(parts.join(' '));
@@ -350,10 +408,17 @@ export function ScreenshotListingImporter({
       if (!file.type.startsWith('image/')) continue;
       try {
         const compressed = await compressScreenshotFile(file);
+        const brandedUrl =
+          watermarkMode === 'none'
+            ? compressed.dataUrl
+            : await stampInversimediaWatermarkOnDataUrl(compressed.dataUrl, {
+                sourcePortal: detectedPortal,
+                watermarkMode,
+              });
         added.push({
           id: `man-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
           name: (file.name || 'Foto').slice(0, 80),
-          dataUrl: compressed.dataUrl,
+          dataUrl: brandedUrl,
           width: compressed.width,
           height: compressed.height,
           sizeBytes: compressed.sizeBytes,
@@ -363,7 +428,7 @@ export function ScreenshotListingImporter({
       }
     }
     if (added.length > 0) {
-      const next = [...extractedPhotos, ...added].slice(0, 16);
+      const next = [...extractedPhotos, ...added].slice(0, 30);
       setExtractedPhotos(next);
       setAppliedCount(next.length);
       onApplyExtracted({ data: extractedData || {}, photos: next, mode: 'photos' });
@@ -644,6 +709,27 @@ export function ScreenshotListingImporter({
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
+          </div>
+
+          {/* Watermark coverage preference — INVERSIMEDIA logo covers Idealista & all portals */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/5 pt-2.5 text-[11.5px]">
+            <label className="inline-flex flex-wrap items-center gap-2 font-bold text-[#334155]">
+              <span>Tapar marca de agua con logo INVERSIMEDIA:</span>
+              <select
+                data-testid="screenshot-watermark-mode-select"
+                value={watermarkMode}
+                onChange={(e) => setWatermarkMode(e.target.value as WatermarkMode)}
+                className="h-7 rounded-lg border border-[#D4AD51]/60 bg-[#FAF7EE] px-2 text-[11px] font-bold text-[#473a15] outline-none"
+              >
+                <option value="auto">Automático (Idealista centro · Otros esquina inf. der.)</option>
+                <option value="center">Centro (tapa marca de Idealista)</option>
+                <option value="bottom-right">Esquina inferior derecha</option>
+                <option value="none">Sin logo</option>
+              </select>
+            </label>
+            <span className="text-[10.5px] font-medium text-[#64748b]">
+              Idealista escanea solo la galería inferior «Fotos» (sin duplicar portada)
+            </span>
           </div>
 
           {/* Unmistakable load action buttons directly under the pasted/uploaded image */}

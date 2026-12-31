@@ -647,6 +647,118 @@
         "updatedAtServer": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "updatedByUid", "updatedAtServer"]
+    },
+    "PropertyQuality": {
+      "title": "PropertyQuality",
+      "description": "Shared deduplicated cross-portal property quality/feature record representing the common denominator across Idealista, Fotocasa, Pisos.com, Habitaclia, Milanuncios, Yaencontre, and Wallapop.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "canonicalName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 40 },
+        "aliases": { "type": "array" },
+        "sourcePortals": { "type": "array" },
+        "usageCount": { "type": "number" },
+        "createdByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "canonicalName",
+        "category",
+        "aliases",
+        "sourcePortals",
+        "usageCount",
+        "createdByUid",
+        "updatedAtServer"
+      ]
+    },
+    "Collaborator": {
+      "title": "Collaborator",
+      "description": "Public collaborator company shown in the Colaboradores section, managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 80 },
+        "websiteUrl": { "type": "string", "maxLength": 400 },
+        "logoUrl": { "type": "string", "maxLength": 220000 },
+        "accentHex": { "type": "string", "maxLength": 16 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "websiteUrl",
+        "logoUrl",
+        "accentHex",
+        "order",
+        "active",
+        "updatedByUid",
+        "updatedAtServer"
+      ]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Public team member shown in the Equipo section, managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "photoUrl": { "type": "string", "maxLength": 260000 },
+        "accentHex": { "type": "string", "maxLength": 16 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "role",
+        "bio",
+        "photoUrl",
+        "accentHex",
+        "order",
+        "active",
+        "updatedByUid",
+        "updatedAtServer"
+      ]
+    },
+    "ValenciaTeamRole": {
+      "title": "ValenciaTeamRole",
+      "description": "Public role card for the Valencia House Finder team with preset role illustration or custom uploaded photo, managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roleTitle": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "memberName": { "type": "string", "maxLength": 100 },
+        "specialty": { "type": "string", "maxLength": 180 },
+        "avatarKey": { "type": "string", "enum": ["researcher", "advisor", "negotiator", "coordinator", "scout", "verifier", "closer", "concierge"] },
+        "customPhotoUrl": { "type": "string", "maxLength": 260000 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "roleTitle",
+        "memberName",
+        "specialty",
+        "avatarKey",
+        "customPhotoUrl",
+        "order",
+        "active",
+        "updatedByUid",
+        "updatedAtServer"
+      ]
     }
   },
   "firestore": {
@@ -717,6 +829,22 @@
     "/listingOverrides/{listingId}": {
       "schema": { "$ref": "#/entities/ListingOverride" },
       "description": "Protected verified listing field corrections (phone, owner name, price, URL) persisted separately from raw CSV imports."
+    },
+    "/propertyQualities/{qualityId}": {
+      "schema": { "$ref": "#/entities/PropertyQuality" },
+      "description": "Deduplicated common-denominator catalog of property qualities/features learned from all listing portals."
+    },
+    "/collaborators/{collaboratorId}": {
+      "schema": { "$ref": "#/entities/Collaborator" },
+      "description": "Public collaborator companies managed by admins (add/remove/restore defaults)."
+    },
+    "/teamMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Public team members managed by admins (add/remove/restore defaults)."
+    },
+    "/valenciaTeamRoles/{roleId}": {
+      "schema": { "$ref": "#/entities/ValenciaTeamRole" },
+      "description": "Public Valencia House Finder role cards with preset role illustrations or custom photos managed by admins."
     }
   }
 }

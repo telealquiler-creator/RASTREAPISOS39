@@ -4,6 +4,8 @@ import {
   computeVerticalSlices,
   isTallListingScreenshot,
   normalizePhotoRegions,
+  resolveWatermarkPlacement,
+  selectBottomGalleryBands,
   toPixelCropRect,
 } from './screenshotPhotoCrop';
 
@@ -85,4 +87,42 @@ test('toPixelCropRect maps normalized box to valid pixel rect with small border 
     null
   );
 });
+
+test('selectBottomGalleryBands skips duplicated top hero photo and trailing similar listings', () => {
+  const bands = [
+    // Top hero cover duplicate
+    { x1: 332, y1: 118, x2: 610, y2: 450 },
+    // Main 11-photo Idealista "Fotos" gallery below
+    { x1: 232, y1: 2012, x2: 710, y2: 2650 },
+    { x1: 232, y1: 2670, x2: 710, y2: 3300 },
+    { x1: 232, y1: 3320, x2: 710, y2: 3940 },
+    { x1: 232, y1: 3960, x2: 710, y2: 4598 },
+    { x1: 232, y1: 4620, x2: 710, y2: 5246 },
+    { x1: 72, y1: 5258, x2: 858, y2: 5672 },
+    { x1: 232, y1: 5690, x2: 710, y2: 6366 },
+    { x1: 232, y1: 6385, x2: 710, y2: 7016 },
+    { x1: 232, y1: 7035, x2: 710, y2: 7666 },
+    { x1: 72, y1: 7676, x2: 858, y2: 8208 },
+    { x1: 232, y1: 8218, x2: 710, y2: 8858 },
+    // Trailing "Otros anuncios similares"
+    { x1: 62, y1: 11090, x2: 858, y2: 11702 },
+    { x1: 62, y1: 11894, x2: 858, y2: 12242 },
+  ];
+
+  const picked = selectBottomGalleryBands(bands, 14201, { isIdealista: true });
+  assert.equal(picked.length, 11);
+  assert.equal(picked[0].y1, 2012);
+  assert.equal(picked[picked.length - 1].y2, 8858);
+});
+
+test('resolveWatermarkPlacement covers Idealista center and other portals bottom-right', () => {
+  assert.equal(resolveWatermarkPlacement('Idealista', 'auto'), 'center');
+  assert.equal(resolveWatermarkPlacement('idealista', 'auto'), 'center');
+  assert.equal(resolveWatermarkPlacement('Fotocasa', 'auto'), 'bottom-right');
+  assert.equal(resolveWatermarkPlacement('Pisos.com', 'auto'), 'bottom-right');
+  assert.equal(resolveWatermarkPlacement('Habitaclia', 'auto'), 'bottom-right');
+  assert.equal(resolveWatermarkPlacement('Idealista', 'bottom-right'), 'bottom-right');
+  assert.equal(resolveWatermarkPlacement('Idealista', 'none'), 'none');
+});
+
 

@@ -341,7 +341,10 @@ export function OwnerPropertiesView({
       });
       const json = (await res.json()) as {
         ok?: boolean;
-        data?: ExtractedPropertyScreenshotData & { photoRegions?: ExtractedPhotoRegion[] };
+        data?: ExtractedPropertyScreenshotData & {
+          sourcePortal?: string;
+          photoRegions?: ExtractedPhotoRegion[];
+        };
         error?: string;
       };
       if (!res.ok || !json.ok || !json.data) {
@@ -356,23 +359,27 @@ export function OwnerPropertiesView({
       setAnalysisAgencyWarning(json.data.isParticular === false);
 
       let croppedCount = 0;
-      if (Array.isArray(json.data.photoRegions) && json.data.photoRegions.length > 0) {
-        try {
-          const cropped = await cropPhotoRegionsFromDataUrl(
-            screenshotDataUrl,
-            json.data.photoRegions,
-            { maxWidth: 960, quality: 0.8, maxCount: 12 }
-          );
-          if (cropped.length > 0) {
-            croppedCount = cropped.length;
-            setPendingPhotos((prev) => [...prev, ...cropped].slice(0, 30));
-            setPhotosNotice(
-              `${cropped.length} foto${cropped.length === 1 ? '' : 's'} separada${cropped.length === 1 ? '' : 's'} recortada${cropped.length === 1 ? '' : 's'} desde la captura.`
-            );
+      try {
+        const cropped = await cropPhotoRegionsFromDataUrl(
+          screenshotDataUrl,
+          json.data.photoRegions || [],
+          {
+            maxWidth: 960,
+            quality: 0.84,
+            maxCount: 30,
+            sourcePortal: json.data.sourcePortal,
+            watermarkMode: 'auto',
           }
-        } catch {
-          // Keep text extraction even if canvas crop fails
+        );
+        if (cropped.length > 0) {
+          croppedCount = cropped.length;
+          setPendingPhotos((prev) => [...prev, ...cropped].slice(0, 30));
+          setPhotosNotice(
+            `${cropped.length} foto${cropped.length === 1 ? '' : 's'} separada${cropped.length === 1 ? '' : 's'} recortada${cropped.length === 1 ? '' : 's'} con logo INVERSIMEDIA desde la captura.`
+          );
         }
+      } catch {
+        // Keep text extraction even if canvas crop fails
       }
 
       const summaryParts: string[] = [];

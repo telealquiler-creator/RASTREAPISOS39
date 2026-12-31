@@ -55,6 +55,14 @@ export type AppView =
   | 'barrios'
   | 'agencia'
   | 'planes'
+  | 'que-es'
+  | 'como-funciona'
+  | 'faq-rastreapisos'
+  | 'colaboradores'
+  | 'equipo'
+  | 'equipo-valencia'
+  | 'clientes-satisfechos'
+  | 'historia-rastreapisos'
   | 'microsite-panel';
 
 export interface PropertyListing {

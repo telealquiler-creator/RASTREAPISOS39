@@ -129,6 +129,14 @@ const VIEW_TITLES: Record<AppView, string> = {
   barrios: 'Encuentra el mejor barrio · Comparativa de zonas y precios',
   agencia: 'Vender o alquilar con una agencia verificada',
   planes: 'Planes por perfil · Comprador, vendedor y profesional',
+  'que-es': '¿Qué es RastreaPisos? · House Finders, equipo, historias y planes',
+  'como-funciona': 'Cómo funciona · Nuestro método en 4 pasos',
+  'faq-rastreapisos': 'Preguntas frecuentes de RastreaPisos · 20 dudas resueltas',
+  colaboradores: 'Colaboradores · Empresas asociadas (gestión admin)',
+  equipo: 'Equipo · Dirección y profesionales de RastreaPisos',
+  'equipo-valencia': 'Conoce a nuestro equipo en Valencia · Puestos House Finder',
+  'clientes-satisfechos': 'Clientes satisfechos · 4,5 estrellas en Google Reseñas',
+  'historia-rastreapisos': 'Historia de RastreaPisos · Primer icono y evolución',
   'microsite-panel': 'Panel y plantilla de microsite de agencia',
 };
 
@@ -249,10 +257,12 @@ export function Header({
   onPreviewFiltersOnboarding,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [inicioMenuOpen, setInicioMenuOpen] = useState(false);
   const [guestMenuOpen, setGuestMenuOpen] = useState(false);
   const [roleSwitchOpen, setRoleSwitchOpen] = useState(false);
   const [tickNow, setTickNow] = useState(() => Date.now());
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const inicioDropdownRef = useRef<HTMLDivElement>(null);
   const guestDropdownRef = useRef<HTMLDivElement>(null);
   const roleSwitchRef = useRef<HTMLDivElement>(null);
   const baseMountRef = useRef<{ ms: number | null; at: number }>({
@@ -300,6 +310,12 @@ export function Header({
         setMenuOpen(false);
       }
       if (
+        inicioDropdownRef.current &&
+        !inicioDropdownRef.current.contains(event.target as Node)
+      ) {
+        setInicioMenuOpen(false);
+      }
+      if (
         guestDropdownRef.current &&
         !guestDropdownRef.current.contains(event.target as Node)
       ) {
@@ -315,6 +331,7 @@ export function Header({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
+        setInicioMenuOpen(false);
         setGuestMenuOpen(false);
         setRoleSwitchOpen(false);
       }
@@ -362,8 +379,97 @@ export function Header({
     }
     onNavigate(view);
     setMenuOpen(false);
+    setInicioMenuOpen(false);
     setGuestMenuOpen(false);
   };
+
+  const activeSwitchOptForInicio = adminRoleSwitch
+    ? ROLE_SWITCH_OPTIONS.find((opt) => opt.value === adminRoleSwitch.value) ?? null
+    : null;
+  const canSeeInicioInfoMenu =
+    isAuthenticated &&
+    (activeSwitchOptForInicio
+      ? activeSwitchOptForInicio.roleLabel === 'Central' ||
+        activeSwitchOptForInicio.roleLabel === 'Cliente'
+      : isAdmin ||
+        userInfo?.roleLabel === 'Central' ||
+        userInfo?.roleLabel === 'Cliente');
+
+  const inicioInfoItems: {
+    label: string;
+    description: string;
+    view: AppView;
+    icon: AccountIconKey;
+    iconClass: string;
+    badgeBg: string;
+    count?: number;
+  }[] = [
+    {
+      label: '¿Qué es RastreaPisos?',
+      description: 'House Finders, historias y planes',
+      view: 'que-es',
+      icon: 'home',
+      iconClass: 'text-[#ff4d36]',
+      badgeBg: 'bg-[#fff1ee]',
+    },
+    {
+      label: 'Cómo funciona',
+      description: 'Nuestro método paso a paso',
+      view: 'como-funciona',
+      icon: 'compass',
+      iconClass: 'text-[#2541ff]',
+      badgeBg: 'bg-[#eef2ff]',
+    },
+    {
+      label: 'Preguntas frecuentes',
+      description: '20 dudas sobre RastreaPisos',
+      view: 'faq-rastreapisos',
+      icon: 'file-question',
+      iconClass: 'text-[#06143d]',
+      badgeBg: 'bg-[#f1f5f9]',
+      count: 20,
+    },
+    {
+      label: 'Colaboradores',
+      description: 'Empresas y servicios asociados',
+      view: 'colaboradores',
+      icon: 'heart',
+      iconClass: 'text-[#e11d48]',
+      badgeBg: 'bg-[#fff1f2]',
+    },
+    {
+      label: 'Equipo',
+      description: 'Dirección y responsables',
+      view: 'equipo',
+      icon: 'users',
+      iconClass: 'text-[#0284c7]',
+      badgeBg: 'bg-[#e0f2fe]',
+    },
+    {
+      label: 'Equipo en Valencia',
+      description: 'Puestos House Finder locales',
+      view: 'equipo-valencia',
+      icon: 'building',
+      iconClass: 'text-[#7c3aed]',
+      badgeBg: 'bg-[#f5f3ff]',
+    },
+    {
+      label: 'Clientes satisfechos',
+      description: '4,5 estrellas en Google Reseñas',
+      view: 'clientes-satisfechos',
+      icon: 'award',
+      iconClass: 'text-[#d97706]',
+      badgeBg: 'bg-[#fef3c7]',
+    },
+    {
+      label: 'Historia de RastreaPisos',
+      description: 'Nuestro primer icono y origen',
+      view: 'historia-rastreapisos',
+      icon: 'landmark',
+      iconClass: 'text-[#059669]',
+      badgeBg: 'bg-[#ecfdf5]',
+    },
+  ];
 
   const isCentralRole = userInfo?.roleLabel === 'Central';
   const isVerifierRole = userInfo?.roleLabel === 'Verificador';
@@ -710,18 +816,144 @@ export function Header({
               aria-label="Navegación principal"
               className="hidden items-center gap-1 md:flex lg:gap-1.5"
             >
-              <button
-                type="button"
-                data-testid="nav-inicio-btn"
-                onClick={() => handleSelect('inicio')}
-                className={`rounded-lg px-2.5 py-1.5 whitespace-nowrap text-sm font-semibold transition-all ${
-                  currentView === 'inicio'
-                    ? 'bg-[#fff1ee] text-[#ff4d36] hover:bg-[#ff4d36] hover:text-white'
-                    : 'text-[#4f6278] hover:bg-[#ff4d36] hover:text-white'
-                }`}
-              >
-                Inicio
-              </button>
+              {canSeeInicioInfoMenu ? (
+                <div className="relative" ref={inicioDropdownRef}>
+                  <button
+                    type="button"
+                    data-testid="nav-inicio-btn"
+                    aria-expanded={inicioMenuOpen}
+                    aria-haspopup="menu"
+                    onClick={() => {
+                      setInicioMenuOpen((prev) => !prev);
+                      setMenuOpen(false);
+                    }}
+                    className={`group inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 whitespace-nowrap text-sm font-semibold transition-all ${
+                      currentView === 'inicio' ||
+                      currentView === 'que-es' ||
+                      currentView === 'como-funciona' ||
+                      currentView === 'faq-rastreapisos' ||
+                      currentView === 'colaboradores' ||
+                      currentView === 'equipo' ||
+                      currentView === 'equipo-valencia' ||
+                      currentView === 'clientes-satisfechos' ||
+                      currentView === 'historia-rastreapisos'
+                        ? 'bg-[#fff1ee] text-[#ff4d36] hover:bg-[#ff4d36] hover:text-white'
+                        : 'text-[#4f6278] hover:bg-[#ff4d36] hover:text-white'
+                    }`}
+                  >
+                    <span>Inicio</span>
+                    <span
+                      aria-hidden="true"
+                      className={`inline-block text-[10px] text-[#ff4d36] transition-all duration-150 group-hover:text-white ${
+                        inicioMenuOpen ? 'rotate-180' : ''
+                      }`}
+                    >
+                      ▼
+                    </span>
+                  </button>
+
+                  {inicioMenuOpen && (
+                    <div
+                      role="menu"
+                      aria-label="Secciones de Inicio y RastreaPisos"
+                      data-testid="inicio-dropdown-menu"
+                      className="absolute left-0 z-50 mt-2.5 w-[min(92vw,340px)] overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white shadow-xl"
+                    >
+                      <div className="border-b border-[#eef2f6] bg-[#f8fafc] px-3.5 py-2">
+                        <p className="text-[10.5px] font-extrabold tracking-wide text-[#06143d] uppercase">
+                          Inicio · RastreaPisos
+                        </p>
+                      </div>
+
+                      <div className="border-b border-[#eef2f6] bg-white px-2.5 pt-2.5 pb-2">
+                        <button
+                          role="menuitem"
+                          type="button"
+                          data-testid="inicio-menu-inicio"
+                          onClick={() => handleSelect('inicio')}
+                          className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs font-extrabold transition-all ${
+                            currentView === 'inicio'
+                              ? 'border-[#06143d] bg-[#06143d] text-white'
+                              : 'border-[#ffd8d1] bg-[#fff5f3] text-[#06143d] hover:border-[#ff4d36] hover:bg-[#ff4d36] hover:text-white'
+                          }`}
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            <AccountHubIcon name="home" className="h-4 w-4 shrink-0" />
+                            <span className="truncate">Ir a Inicio · Portada</span>
+                          </span>
+                          <span className="shrink-0 text-xs font-black">→</span>
+                        </button>
+                      </div>
+
+                      <div className="space-y-0.5 p-2.5">
+                        {inicioInfoItems.map((item) => {
+                          const isActive = currentView === item.view;
+                          return (
+                            <button
+                              key={item.view}
+                              role="menuitem"
+                              type="button"
+                              data-testid={`inicio-menu-${item.view}`}
+                              onClick={() => handleSelect(item.view)}
+                              className={`group flex w-full items-center justify-between gap-2 rounded-xl px-2 py-1.5 text-left transition-all ${
+                                isActive
+                                  ? 'bg-[#06143d] text-white'
+                                  : 'text-[#06143d] hover:bg-[#f4f7fc]'
+                              }`}
+                            >
+                              <span className="flex min-w-0 items-center gap-2.5">
+                                <span
+                                  className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                                    isActive ? 'bg-white/15 text-white' : `${item.badgeBg} ${item.iconClass}`
+                                  }`}
+                                >
+                                  <AccountHubIcon name={item.icon} className="h-4 w-4" />
+                                </span>
+                                <span className="min-w-0">
+                                  <span className="block truncate text-[12.5px] font-bold leading-tight">
+                                    {item.label}
+                                  </span>
+                                  <span
+                                    className={`block truncate text-[10.5px] leading-tight ${
+                                      isActive ? 'text-white/75' : 'text-[#64748b]'
+                                    }`}
+                                  >
+                                    {item.description}
+                                  </span>
+                                </span>
+                              </span>
+                              {typeof item.count === 'number' && (
+                                <span
+                                  className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums ${
+                                    isActive
+                                      ? 'bg-white/20 text-white'
+                                      : 'bg-[#eef2f6] text-[#475569]'
+                                  }`}
+                                >
+                                  {item.count}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  data-testid="nav-inicio-btn"
+                  onClick={() => handleSelect('inicio')}
+                  className={`rounded-lg px-2.5 py-1.5 whitespace-nowrap text-sm font-semibold transition-all ${
+                    currentView === 'inicio'
+                      ? 'bg-[#fff1ee] text-[#ff4d36] hover:bg-[#ff4d36] hover:text-white'
+                      : 'text-[#4f6278] hover:bg-[#ff4d36] hover:text-white'
+                  }`}
+                >
+                  Inicio
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => handleSelect('buscar')}

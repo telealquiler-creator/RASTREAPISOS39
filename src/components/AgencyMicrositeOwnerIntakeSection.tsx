@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   ChevronDown,
@@ -26,6 +26,12 @@ import type {
   CroppedListingPhoto,
   ExtractedScreenshotPayload,
 } from '../lib/screenshotPhotoCrop';
+import {
+  type PropertyQualityRecord,
+  fetchQualitiesCatalogFromFirestore,
+  loadLocalQualitiesCatalog,
+} from '../lib/propertyQualities';
+import { UnifiedQualitiesSection } from './UnifiedQualitiesSection';
 
 interface AgencyMicrositeOwnerIntakeSectionProps {
   agency: AgencyMicrositeConfig;
@@ -201,6 +207,17 @@ export function AgencyMicrositeOwnerIntakeSection({
   // 4. Characteristics (Idealista / Fotocasa / Pisos.com / Milanuncios / Yaencontre / Habitaclia)
   const [features, setFeatures] = useState<FeatureState>(DEFAULT_FEATURES);
   const [extraFeaturesText, setExtraFeaturesText] = useState('');
+  const [qualitiesCatalog, setQualitiesCatalog] = useState<PropertyQualityRecord[]>(() =>
+    loadLocalQualitiesCatalog()
+  );
+  const [selectedQualityNames, setSelectedQualityNames] = useState<string[]>([]);
+  const [lastAddedQualities, setLastAddedQualities] = useState<string[]>([]);
+
+  useEffect(() => {
+    void fetchQualitiesCatalogFromFirestore().then((remote) => {
+      if (remote && remote.length > 0) setQualitiesCatalog(remote);
+    });
+  }, []);
 
   // 5. Energy certificate
   const [energyRating, setEnergyRating] =
@@ -443,10 +460,14 @@ export function AgencyMicrositeOwnerIntakeSection({
     data,
     photos,
     mode = 'both',
+    newlyCreatedQualities = [],
+    canonicalFeatures = [],
   }: {
     data: ExtractedScreenshotPayload;
     photos: CroppedListingPhoto[];
     mode?: ExtractApplyMode;
+    newlyCreatedQualities?: string[];
+    canonicalFeatures?: string[];
   }) => {
     if (mode === 'both' || mode === 'data') {
       if (data.sourcePortal) {
@@ -515,7 +536,12 @@ export function AgencyMicrositeOwnerIntakeSection({
         }
         return next;
       });
-      if (Array.isArray(data.featuresList) && data.featuresList.length > 0) {
+      if (canonicalFeatures.length > 0) {
+        setQualitiesCatalog(loadLocalQualitiesCatalog());
+        setSelectedQualityNames(canonicalFeatures);
+        setLastAddedQualities(newlyCreatedQualities);
+        setExtraFeaturesText(canonicalFeatures.join(', '));
+      } else if (Array.isArray(data.featuresList) && data.featuresList.length > 0) {
         setExtraFeaturesText(data.featuresList.join(', '));
       }
 
@@ -973,6 +999,18 @@ export function AgencyMicrositeOwnerIntakeSection({
               className="mt-1.5 h-10 w-full rounded-xl border border-black/15 bg-white px-3 text-sm font-medium outline-none focus:border-[#A68329]"
             />
           </label>
+
+          <UnifiedQualitiesSection
+            catalog={qualitiesCatalog}
+            onChangeCatalog={setQualitiesCatalog}
+            selectedNames={selectedQualityNames}
+            onChangeSelectedNames={(next) => {
+              setSelectedQualityNames(next);
+              setExtraFeaturesText(next.join(', '));
+            }}
+            lastAddedNames={lastAddedQualities}
+            lastSourcePortal={sourcePortal}
+          />
         </div>
 
         {/* 5. Energy certificate */}

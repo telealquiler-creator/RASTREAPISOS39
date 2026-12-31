@@ -24,6 +24,7 @@ import {
   type NewsArticle,
 } from '../data/newsArticles';
 import { NaturalSearchBar } from './NaturalSearchBar';
+import { SocialLinksRow } from './SocialLinksRow';
 
 interface HomeLandingViewProps {
   totalListingsCount: number;
@@ -36,6 +37,7 @@ interface HomeLandingViewProps {
   onOpenMapWithDraw?: () => void;
   onSearchNearby?: () => void;
   onSearchByRefOrPhone?: (value: string) => void;
+  showRastreaInfoLinks?: boolean;
 }
 
 interface HeroSlide {
@@ -115,6 +117,7 @@ export function HomeLandingView({
   onOpenMapWithDraw,
   onSearchNearby,
   onSearchByRefOrPhone,
+  showRastreaInfoLinks = false,
 }: HomeLandingViewProps) {
   const [showAllNews, setShowAllNews] = useState(false);
   const [activeArticle, setActiveArticle] = useState<NewsArticle | null>(null);
@@ -863,15 +866,57 @@ export function HomeLandingView({
             <p className="mt-3 text-xs leading-relaxed text-[#5c6f84]">
               Buscador, tasador orientativo y herramientas para alquiler y venta directa entre particulares en España.
             </p>
+            <div className="mt-4">
+              <SocialLinksRow compact align="start" />
+            </div>
           </div>
           <div>
             <h3 className="text-xs font-extrabold text-[#06143d]">Sobre nosotros</h3>
             <ul className="mt-3 space-y-2 text-xs text-[#4f6278]">
-              <li>
-                <button type="button" onClick={() => onNavigate('faq-app')} className="hover:text-[#ff4d36]">
-                  Cómo funciona
-                </button>
-              </li>
+              {showRastreaInfoLinks && (
+                <>
+                  <li>
+                    <button type="button" onClick={() => onNavigate('que-es')} className="hover:text-[#ff4d36]">
+                      ¿Qué es RastreaPisos?
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" onClick={() => onNavigate('como-funciona')} className="hover:text-[#ff4d36]">
+                      Cómo funciona
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" onClick={() => onNavigate('faq-rastreapisos')} className="hover:text-[#ff4d36]">
+                      Preguntas frecuentes
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" onClick={() => onNavigate('colaboradores')} className="hover:text-[#ff4d36]">
+                      Colaboradores
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" onClick={() => onNavigate('equipo')} className="hover:text-[#ff4d36]">
+                      Equipo
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" onClick={() => onNavigate('equipo-valencia')} className="hover:text-[#ff4d36]">
+                      Equipo en Valencia
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" onClick={() => onNavigate('clientes-satisfechos')} className="hover:text-[#ff4d36]">
+                      Clientes satisfechos
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" onClick={() => onNavigate('historia-rastreapisos')} className="hover:text-[#ff4d36]">
+                      Historia de RastreaPisos
+                    </button>
+                  </li>
+                </>
+              )}
               <li>
                 <button type="button" onClick={() => onNavigate('barrios')} className="hover:text-[#ff4d36]">
                   Explorador de barrios
@@ -939,6 +984,11 @@ export function HomeLandingView({
               </li>
             </ul>
           </div>
+        </div>
+        <div className="mt-8 border-t border-[#e2e8f0] pt-5 text-center sm:text-left">
+          <p className="text-[11px] text-[#64748b]">
+            © {new Date().getFullYear()} RastreaPisos · Gran Vía Marqués del Turia, 49, 46005 Valencia
+          </p>
         </div>
       </footer>
 
